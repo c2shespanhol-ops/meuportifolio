@@ -24,10 +24,13 @@ class ResumeTextParser(HTMLParser):
         self.current_tag = None
         self.current_text = []
         self.items = []
+        self.skip_link = False
 
     def handle_starttag(self, tag, attrs):
         if tag == "br" and self.current_tag:
-            self.current_text.append(" ")
+            self.current_text.append(" @@BR@@ ")
+        elif tag == "a" and "cv-download" in dict(attrs).get("class", "").split():
+            self.skip_link = True
         elif tag in TARGET_TAGS and self.current_tag is None:
             attr_map = dict(attrs)
             classes = attr_map.get("class", "").split()
@@ -36,10 +39,12 @@ class ResumeTextParser(HTMLParser):
                 self.current_text = []
 
     def handle_data(self, data):
-        if self.current_tag:
+        if self.current_tag and not self.skip_link:
             self.current_text.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "a":
+            self.skip_link = False
         if self.current_tag == tag:
             text = " ".join("".join(self.current_text).split())
             if text:
@@ -89,7 +94,8 @@ def build_pdf(source_path, output_path, language):
     story = []
     phone_added = False
     for tag, text in extract_sections(source):
-        safe = html.escape(text)
+        text = text.replace(" @@BR@@ ", "@@BR@@")
+        safe = html.escape(text).replace("@@BR@@", "<br/>")
         if tag == "h1":
             story.append(Paragraph(safe, styles["h1"]))
         elif tag == "h2":
@@ -102,7 +108,10 @@ def build_pdf(source_path, output_path, language):
             is_meta = "|" in text and any(token in text for token in ("RJ", "Brazil", "Maricá"))
             if is_meta and not phone_added:
                 phone_label = "Phone" if language == "en" else "Telefone"
-                safe = html.escape(text + f" | {phone_label}: +55 (21) 98631-4378")
+                first, _, rest = text.partition("@@BR@@")
+                safe = html.escape(first + f" | {phone_label}: +55 (21) 98631-4378")
+                if rest:
+                    safe += "<br/>" + html.escape(rest).replace("@@BR@@", "<br/>")
                 phone_added = True
             story.append(Paragraph(safe, styles["meta"] if is_meta else styles["p"]))
 
