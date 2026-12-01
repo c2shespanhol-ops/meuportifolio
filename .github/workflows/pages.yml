@@ -32,18 +32,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --no-tags origin \
-            refs/heads/main:refs/remotes/origin/main \
-            refs/heads/feature/ajustes-3-ux:refs/remotes/origin/feature/ajustes-3-ux
-          git branch --no-track main origin/main
-          git branch --no-track feature/ajustes-3-ux origin/feature/ajustes-3-ux
-          echo "git diff --name-status main...feature/ajustes-3-ux"
-          git diff --name-status main...feature/ajustes-3-ux
-          echo "git diff --diff-filter=D --name-only main...feature/ajustes-3-ux"
-          deleted="$(git diff --diff-filter=D --name-only main...feature/ajustes-3-ux)"
+          git fetch --no-tags origin main
+          echo "git diff --name-status origin/main...HEAD"
+          git diff --name-status origin/main...HEAD
+          echo "git diff --diff-filter=D --name-only origin/main...HEAD"
+          deleted="$(git diff --diff-filter=D --name-only origin/main...HEAD)"
           printf '%s\n' "$deleted"
           test -z "$deleted"
-          echo "PASS: no deleted files in feature/ajustes-3-ux."
+          echo "PASS: no deleted files in the pull request branch."
 
       - name: Validate centralized design tokens
         run: python scripts/validate_design_tokens.py
@@ -89,7 +85,7 @@ jobs:
       - name: Apply shared design system to all HTML pages
         run: |
           python scripts/ensure_shared_theme.py _site
-          python scripts/normalize_palette_tokens.py _site
+          python scripts/validate_color_preservation.py . _site
 
       - name: Verify zero !important in all CSS files
         shell: bash
@@ -147,8 +143,6 @@ jobs:
           name: portfolio-cv-pdfs
           path: _site/cv/*.pdf
           retention-days: 14
-      - name: Validate approved palette and reject legacy colors
-        run: python scripts/validate_design_tokens.py _site
       - name: Validate HTML structure and internal links
         run: python scripts/validate_html.py _site
 
@@ -484,15 +478,6 @@ jobs:
         with:
           name: legacy-color-audit
           path: /tmp/legacy-color-audit
-
-      - name: Normalize source HTML and CSS to canonical palette tokens
-        run: |
-          python scripts/normalize_palette_tokens.py .
-          python scripts/validate_design_tokens.py .
-          if git diff --name-only | grep -Fxq 'case_study_04_shv_final.html'; then
-            echo "::error::Protected Case 04 file must remain unchanged."
-            exit 1
-          fi
 
       - name: Commit regenerated CV PDFs
         shell: bash
