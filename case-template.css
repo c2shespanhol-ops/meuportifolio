@@ -61,15 +61,16 @@ hr,.divider,.separator{border-color:var(--pbos-line-gold-strong)}input,textarea,
 
 
 /* Assinatura do autor: tipografia e cores conforme a referência visual enviada. */
-body .brand-name,
-body .pbos-footer-signature,
-body .signature,
-body .site-footer strong{
-  font-family:'Orbitron',sans-serif !important;
+html body .brand-name,
+html body .site-header .brand-name,
+html body .pbos-footer-signature,
+html body .signature{
+  font-family:'Orbitron',sans-serif;
   font-weight:600;
   letter-spacing:-.025em;
 }
-body .brand-name{
+html body .brand-name,
+html body .site-header .brand-name{
   display:inline-block;
   background:linear-gradient(90deg,var(--pbos-text) 0 43%,var(--pbos-blue) 43% 100%);
   -webkit-background-clip:text;
@@ -77,7 +78,7 @@ body .brand-name{
   -webkit-text-fill-color:transparent;
   color:transparent;
 }
-body .pbos-footer-signature{
+html body .pbos-footer-signature{
   display:inline-block;
   background:linear-gradient(90deg,var(--pbos-text) 0 19%,var(--pbos-blue) 19% 44%,var(--pbos-muted) 44% 100%);
   -webkit-background-clip:text;
@@ -85,11 +86,11 @@ body .pbos-footer-signature{
   -webkit-text-fill-color:transparent;
   color:transparent;
 }
-body .signature,
-body .site-footer strong{
+html body .signature{
   color:var(--pbos-text);
 }
 @media(max-width:600px){
-  body .brand-name{letter-spacing:-.045em}
-  body .pbos-footer-signature{letter-spacing:-.04em}
+  html body .brand-name,
+  html body .site-header .brand-name{letter-spacing:-.045em}
+  html body .pbos-footer-signature{letter-spacing:-.04em}
 }
