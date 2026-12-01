@@ -40,6 +40,7 @@ def normalize_palette(source):
  source = re.sub(r"rgba\(\s*218\s*,\s*175\s*,\s*87", "rgba(222,183,88", source, flags=re.I)
  source = re.sub(r"rgba\(\s*222\s*,\s*183\s*,\s*88", "rgba(222,183,88", source, flags=re.I)
  source = re.sub(r"rgba\(\s*168\s*,\s*143\s*,\s*91", "rgba(222,183,88", source, flags=re.I)
+ source = re.sub(r"rgba\(\s*244\s*,\s*245\s*,\s*247", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*245\s*,\s*247\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*247\s*,\s*248\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*174\s*,\s*183\s*,\s*192", "rgba(174,181,189", source, flags=re.I)
