@@ -30,3 +30,38 @@ body :focus-visible{outline:3px solid var(--pbos-gold);outline-offset:3px}body h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto;transition-duration:.01ms;animation-duration:.01ms}}
 
 }
+
+
+/* Assinatura do autor: tipografia e cores conforme a referência visual enviada. */
+body .brand-name,
+body .pbos-footer-signature,
+body .signature,
+body .site-footer strong{
+  font-family:'Orbitron',sans-serif !important;
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+body .brand-name{
+  display:inline-block;
+  background:linear-gradient(90deg,#F7F8FA 0 43%,#72A3CF 43% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+body .pbos-footer-signature{
+  display:inline-block;
+  background:linear-gradient(90deg,#F7F8FA 0 19%,#72A3CF 19% 44%,var(--pbos-muted) 44% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+body .signature,
+body .site-footer strong{
+  color:#F7F8FA;
+}
+@media(max-width:600px){
+  body .brand-name{letter-spacing:-.045em}
+  body .pbos-footer-signature{letter-spacing:-.04em}
+}
