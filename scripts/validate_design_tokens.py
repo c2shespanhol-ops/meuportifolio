@@ -83,6 +83,11 @@ def main():
     if SCAN_HTML_STYLES:
         for path in ROOT.rglob("*.html"):
             source = COMMENT_RE.sub("", path.read_text(encoding="utf-8"))
+            legacy = LEGACY_PALETTE_RE.findall(source)
+            if legacy:
+                failures.append(
+                    f"{path.relative_to(ROOT)}: legacy palette values remain in published HTML/SVG markup: {legacy[:10]}"
+                )
             styles = STYLE_BLOCK_RE.findall(source)
             styles.extend(match.group(2) for match in STYLE_ATTR_RE.finditer(source))
             for style in styles:
