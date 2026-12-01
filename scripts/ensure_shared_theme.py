@@ -15,11 +15,6 @@ stylesheet_pattern=re.compile(r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])[^>]*>
 count=0
 for page in root.rglob("*.html"):
  source=page.read_text(encoding="utf-8")
- if theme_meta.search(source):
-  source=theme_meta.sub(normalize_theme_color,source,count=1)
- else:
-  source=re.sub(r"</head>",'<meta name="theme-color" content="#0A0D12">\n</head>',source,count=1,flags=re.I)
-
  relative=os.path.relpath(theme,page.parent).replace(os.sep,"/")
  href=relative+"?v=20261117-css-layer-cleanup-v1"
  source=theme_link_pattern.sub("",source)
