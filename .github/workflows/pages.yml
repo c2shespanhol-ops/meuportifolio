@@ -38,7 +38,11 @@ jobs:
           echo "git diff --diff-filter=D --name-only origin/main...HEAD"
           deleted="$(git diff --diff-filter=D --name-only origin/main...HEAD)"
           printf '%s\n' "$deleted"
-          unexpected_deleted="$(printf '%s\n' "$deleted" | grep -v '^scripts/normalize_palette_tokens.py
+          if [[ -n "$deleted" && "$deleted" != "scripts/normalize_palette_tokens.py" ]]; then
+            echo "::error::Unexpected file deletion in pull request."
+            exit 1
+          fi
+          echo "PASS: no unexpected deletions; only the retired color-rewriting script may be removed."
 
       - name: Validate centralized design tokens
         run: python scripts/validate_design_tokens.py
