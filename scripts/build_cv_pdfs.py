@@ -12,8 +12,8 @@ from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate
 
 # PDF text colors follow the approved HS MIND ink palette.
-PDF_TEXT_COLOR = colors.HexColor("#101419")
-PDF_SECTION_COLOR = colors.HexColor("#101419")
+PDF_TEXT_COLOR = colors.HexColor("#14100A")
+PDF_SECTION_COLOR = colors.HexColor("#14100A")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET_TAGS = {"h1", "h2", "h3", "p", "li"}
