@@ -9,63 +9,12 @@ if not theme.is_file():
 
 theme_link_pattern=re.compile(r'<link\b[^>]*href=["\'][^"\']*portfolio-theme\.css[^"\']*["\'][^>]*>',re.I)
 stylesheet_pattern=re.compile(r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])[^>]*>',re.I)
-theme_meta=re.compile(r'<meta\b(?=[^>]*\bname=["\']theme-color["\'])[^>]*>',re.I)
-
-def normalize_theme_color(match):
- tag=match.group(0)
- if re.search(r'\bcontent\s*=',tag,re.I):
-  return re.sub(r'\bcontent\s*=\s*(["\']).*?\1','content="#0A0D12"',tag,count=1,flags=re.I)
- return tag[:-1]+' content="#0A0D12">'
-
-def normalize_palette(source):
- # Historical literals map forward to the approved HS MIND palette.
- replacements = (
-  ("#"+"1E2328", "#0A0D12"), ("#"+"26505A", "#0F151C"),
-  ("#"+"DAAF57", "#A88F5B"), ("#"+"DEB758", "#A88F5B"),
-  ("#"+"F5F7FA", "#F7F8FA"), ("#"+"F7F8FA", "#F7F8FA"),
-  ("#"+"C4CDD3", "#AEB5BD"), ("#"+"AEB5BD", "#AEB5BD"),
-  ("#"+"7FB2DC", "#7FB2DC"), ("#"+"A88F5B", "#A88F5B"),
-  ("#"+"14100A", "#14100A"), ("#"+"0A0D12", "#0A0D12"),
-  ("#"+"0F151C", "#0F151C"), ("#"+"72d0d8", "#7FB2DC"),
-  ("#"+"89949e", "#AEB5BD"), ("#"+"59636B", "#AEB5BD"),
-  ("#"+"e8b83f", "#A88F5B"), ("#"+"4bbbc6", "#7FB2DC"),
-  ("#"+"080d12", "#0A0D12"), ("#"+"111820", "#0F151C"),
-  ("#"+"151e27", "#0F151C"), ("#"+"f4f5f7", "#F7F8FA"),
-  ("#"+"aeb7c0", "#AEB5BD"), ("#"+"101419", "#14100A"),
- )
- for old, new in replacements:
-  source = re.sub(re.escape(old), new, source, flags=re.I)
- source = re.sub(r"rgba?\(\s*30\s*,\s*35\s*,\s*40", "rgba(10,13,18", source, flags=re.I)
- source = re.sub(r"rgba?\(\s*38\s*,\s*80\s*,\s*90", "rgba(15,21,28", source, flags=re.I)
- source = re.sub(r"rgba\(\s*218\s*,\s*175\s*,\s*87", "rgba(168,143,91", source, flags=re.I)
- source = re.sub(r"rgba\(\s*222\s*,\s*183\s*,\s*88", "rgba(168,143,91", source, flags=re.I)
- source = re.sub(r"rgba\(\s*168\s*,\s*143\s*,\s*91", "rgba(168,143,91", source, flags=re.I)
- source = re.sub(r"rgba\(\s*245\s*,\s*247\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
- source = re.sub(r"rgba\(\s*247\s*,\s*248\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
- source = re.sub(r"rgba\(\s*174\s*,\s*181\s*,\s*189", "rgba(174,181,189", source, flags=re.I)
- source = re.sub(r"rgba\(\s*196\s*,\s*205\s*,\s*211", "rgba(174,181,189", source, flags=re.I)
- source = re.sub(r"rgba\(\s*127\s*,\s*178\s*,\s*220", "rgba(127,178,220", source, flags=re.I)
- source = re.sub(r"rgba?\(\s*10\s*,\s*13\s*,\s*18", "rgba(10,13,18", source, flags=re.I)
- source = re.sub(r"rgba?\(\s*15\s*,\s*21\s*,\s*28", "rgba(15,21,28", source, flags=re.I)
- source = re.sub(r"rgba?\(\s*21\s*,\s*30\s*,\s*39", "rgba(21,30,39", source, flags=re.I)
- source = re.sub(r"rgba\(\s*11\s*,\s*12\s*,\s*14", "rgba(10,13,18", source, flags=re.I)
- source = re.sub(r"rgba\(\s*240\s*,\s*246\s*,\s*252", "rgba(247,248,250", source, flags=re.I)
- source = re.sub(r"rgba\(\s*255\s*,\s*255\s*,\s*255", "rgba(247,248,250", source, flags=re.I)
- source = re.sub(r"rgba\(\s*0\s*,\s*0\s*,\s*0", "rgba(20,16,10", source, flags=re.I)
- source = re.sub(r"(--blue\s*:\s*)#(?:DEB758|A88F5B)", r"\1#7FB2DC", source, flags=re.I)
- return source
-
-# Normalize stylesheet and SVG source files in the generated site.
-for asset in root.rglob("*"):
- if asset.is_file() and asset.suffix.lower() in {".css", ".svg", ".js", ".mjs"}:
-  original = asset.read_text(encoding="utf-8")
-  normalized = normalize_palette(original)
-  if normalized != original:
-   asset.write_text(normalized, encoding="utf-8")
+# This build step must never rewrite color values. It only attaches shared assets,
+# privacy controls and the canonical stylesheet to generated HTML pages.
 
 count=0
 for page in root.rglob("*.html"):
- source=normalize_palette(page.read_text(encoding="utf-8"))
+ source=page.read_text(encoding="utf-8")
  if theme_meta.search(source):
   source=theme_meta.sub(normalize_theme_color,source,count=1)
  else:
