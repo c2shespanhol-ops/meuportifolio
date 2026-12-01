@@ -37,14 +37,16 @@ def normalize_palette(source):
   source = re.sub(re.escape(old), new, source, flags=re.I)
  source = re.sub(r"rgba?\(\s*30\s*,\s*35\s*,\s*40", "rgba(10,13,18", source, flags=re.I)
  source = re.sub(r"rgba?\(\s*38\s*,\s*80\s*,\s*90", "rgba(15,21,28", source, flags=re.I)
- source = re.sub(r"rgba\(\s*218\s*,\s*175\s*,\s*87", "rgba(168,143,91", source, flags=re.I)
- source = re.sub(r"rgba\(\s*222\s*,\s*183\s*,\s*88", "rgba(168,143,91", source, flags=re.I)
- source = re.sub(r"rgba\(\s*168\s*,\s*143\s*,\s*91", "rgba(168,143,91", source, flags=re.I)
+ source = re.sub(r"rgba\(\s*218\s*,\s*175\s*,\s*87", "rgba(222,183,88", source, flags=re.I)
+ source = re.sub(r"rgba\(\s*222\s*,\s*183\s*,\s*88", "rgba(222,183,88", source, flags=re.I)
+ source = re.sub(r"rgba\(\s*168\s*,\s*143\s*,\s*91", "rgba(222,183,88", source, flags=re.I)
  source = re.sub(r"rgba\(\s*245\s*,\s*247\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*247\s*,\s*248\s*,\s*250", "rgba(247,248,250", source, flags=re.I)
+ source = re.sub(r"rgba\(\s*174\s*,\s*183\s*,\s*192", "rgba(174,181,189", source, flags=re.I)
  source = re.sub(r"rgba\(\s*174\s*,\s*181\s*,\s*189", "rgba(174,181,189", source, flags=re.I)
  source = re.sub(r"rgba\(\s*196\s*,\s*205\s*,\s*211", "rgba(174,181,189", source, flags=re.I)
  source = re.sub(r"rgba\(\s*127\s*,\s*178\s*,\s*220", "rgba(127,178,220", source, flags=re.I)
+ source = re.sub(r"rgba?\(\s*8\s*,\s*13\s*,\s*18", "rgba(10,13,18", source, flags=re.I)
  source = re.sub(r"rgba?\(\s*10\s*,\s*13\s*,\s*18", "rgba(10,13,18", source, flags=re.I)
  source = re.sub(r"rgba?\(\s*15\s*,\s*21\s*,\s*28", "rgba(15,21,28", source, flags=re.I)
  source = re.sub(r"rgba?\(\s*21\s*,\s*30\s*,\s*39", "rgba(21,30,39", source, flags=re.I)
@@ -52,7 +54,7 @@ def normalize_palette(source):
  source = re.sub(r"rgba\(\s*240\s*,\s*246\s*,\s*252", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*255\s*,\s*255\s*,\s*255", "rgba(247,248,250", source, flags=re.I)
  source = re.sub(r"rgba\(\s*0\s*,\s*0\s*,\s*0", "rgba(20,16,10", source, flags=re.I)
- source = re.sub(r"(--blue\s*:\s*)#(?:DEB758|A88F5B)", r"\1#7FB2DC", source, flags=re.I)
+ source = re.sub(r"(--blue\s*:\s*)#(?:DEB758|A88F5B|7FB2DC)", r"\1#7FB2DC", source, flags=re.I)
  return source
 
 # Normalize stylesheet and SVG source files in the generated site.
