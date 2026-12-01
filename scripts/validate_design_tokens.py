@@ -12,7 +12,7 @@ PALETTE = {
     "--pbos-bg": "#0A0D12",
     "--pbos-surface": "#0F151C",
     "--pbos-surface-2": "var(--pbos-surface)",
-    "--pbos-gold": "#A88F5B",
+    "--pbos-gold": "#DEB758",
     "--pbos-blue": "#7FB2DC",
     "--pbos-text": "#F7F8FA",
     "--pbos-muted": "#AEB5BD",
@@ -42,14 +42,14 @@ def main():
     for path in css_paths:
         relative = path.relative_to(ROOT).as_posix()
         source = COMMENT_RE.sub("", path.read_text(encoding="utf-8"))
-        colors = [norm(value) for value in COLOR_RE.findall(source)]
+        colors = [norm(value) for value in COLOR_RE.findall(source)]\n        legacy = LEGACY_PALETTE_RE.findall(source)\n        if legacy:\n            failures.append(f"{relative}: legacy palette values remain: {legacy[:10]}")
         if relative == CANONICAL_THEME:
             roots = list(ROOT_RE.finditer(source))
             if len(roots) != 1:
                 failures.append(f"{relative}: expected exactly one :root token block, found {len(roots)}")
                 continue
             root = roots[0]
-            root_source = root.group(1)
+            root_source = root.group(1)\n            legacy = LEGACY_PALETTE_RE.findall(root_source)\n            if legacy:\n                failures.append(f"{relative}: legacy palette values remain in canonical tokens: {legacy[:10]}")
             for token, value in PALETTE.items():
                 declaration = re.compile(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", re.I)
                 if len(declaration.findall(root_source)) != 1:
