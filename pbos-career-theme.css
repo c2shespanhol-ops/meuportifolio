@@ -43,7 +43,7 @@ body .site-footer strong{
 }
 body .brand-name{
   display:inline-block;
-  background:linear-gradient(90deg,#F7F8FA 0 43%,#72A3CF 43% 100%);
+  background:linear-gradient(90deg,var(--pbos-text) 0 43%,var(--pbos-blue) 43% 100%);
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -51,7 +51,7 @@ body .brand-name{
 }
 body .pbos-footer-signature{
   display:inline-block;
-  background:linear-gradient(90deg,#F7F8FA 0 19%,#72A3CF 19% 44%,var(--pbos-muted) 44% 100%);
+  background:linear-gradient(90deg,var(--pbos-text) 0 19%,var(--pbos-blue) 19% 44%,var(--pbos-muted) 44% 100%);
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -59,7 +59,7 @@ body .pbos-footer-signature{
 }
 body .signature,
 body .site-footer strong{
-  color:#F7F8FA;
+  color:var(--pbos-text);
 }
 @media(max-width:600px){
   body .brand-name{letter-spacing:-.045em}
