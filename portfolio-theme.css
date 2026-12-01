@@ -9,7 +9,7 @@
   --pbos-surface-2: var(--pbos-surface);
   --pbos-gold: #A88F5B;
   --pbos-blue: #7FB2DC;
-  --pbos-text: #F7F8FA;
+  --pbos-text: var(--pbos-text);
   --pbos-muted: #AEB5BD;
   --pbos-ink: #14100A;
   /* WhatsApp brand colors, isolated from the editorial palette. */
@@ -1039,7 +1039,7 @@ body .brand-name{
   font-weight:600;
   letter-spacing:-.035em;
   line-height:1.2;
-  background:linear-gradient(90deg,#F7F8FA 0 43%,#72A3CF 43% 100%);
+  background:linear-gradient(90deg,var(--pbos-text) 0 43%,var(--pbos-blue) 43% 100%);
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -1053,7 +1053,7 @@ body .signature{
 }
 body .pbos-footer-signature{
   display:inline-block;
-  background:linear-gradient(90deg,#F7F8FA 0 19%,#72A3CF 19% 44%,var(--pbos-muted) 44% 100%);
+  background:linear-gradient(90deg,var(--pbos-text) 0 19%,var(--pbos-blue) 19% 44%,var(--pbos-muted) 44% 100%);
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
