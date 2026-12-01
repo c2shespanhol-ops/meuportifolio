@@ -19,6 +19,11 @@ PALETTE = {
     "--pbos-ink": "#14100A",
 }
 COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?)\([^)]*\)", re.I)
+LEGACY_PALETTE_RE = re.compile(
+    r"#(?:1E2328|26505A|DAAF57|A88F5B|080D12|111820|151E27|F4F5F7|AEB7C0|E8B83F|4BBBC6|101419)\b"
+    r"|rgba?\(\s*(?:8\s*,\s*13\s*,\s*18|174\s*,\s*183\s*,\s*192|244\s*,\s*245\s*,\s*247|168\s*,\s*143\s*,\s*91|218\s*,\s*175\s*,\s*87)\s*,",
+    re.I,
+)
 ROOT_RE = re.compile(r":root\s*\{([^}]*)\}", re.I | re.S)
 COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 STYLE_BLOCK_RE = re.compile(r"<style\b[^>]*>(.*?)</style\s*>", re.I | re.S)
@@ -42,14 +47,20 @@ def main():
     for path in css_paths:
         relative = path.relative_to(ROOT).as_posix()
         source = COMMENT_RE.sub("", path.read_text(encoding="utf-8"))
-        colors = [norm(value) for value in COLOR_RE.findall(source)]\n        legacy = LEGACY_PALETTE_RE.findall(source)\n        if legacy:\n            failures.append(f"{relative}: legacy palette values remain: {legacy[:10]}")
+        colors = [norm(value) for value in COLOR_RE.findall(source)]
+        legacy = LEGACY_PALETTE_RE.findall(source)
+        if legacy:
+            failures.append(f"{relative}: legacy palette values remain: {legacy[:10]}")
         if relative == CANONICAL_THEME:
             roots = list(ROOT_RE.finditer(source))
             if len(roots) != 1:
                 failures.append(f"{relative}: expected exactly one :root token block, found {len(roots)}")
                 continue
             root = roots[0]
-            root_source = root.group(1)\n            legacy = LEGACY_PALETTE_RE.findall(root_source)\n            if legacy:\n                failures.append(f"{relative}: legacy palette values remain in canonical tokens: {legacy[:10]}")
+            root_source = root.group(1)
+            legacy = LEGACY_PALETTE_RE.findall(root_source)
+            if legacy:
+                failures.append(f"{relative}: legacy palette values remain in canonical tokens: {legacy[:10]}")
             for token, value in PALETTE.items():
                 declaration = re.compile(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", re.I)
                 if len(declaration.findall(root_source)) != 1:
