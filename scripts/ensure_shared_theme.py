@@ -21,14 +21,14 @@ def normalize_palette(source):
  # Historical literals map forward to the approved HS MIND palette.
  replacements = (
   ("#"+"1E2328", "#0A0D12"), ("#"+"26505A", "#0F151C"),
-  ("#"+"DAAF57", "#A88F5B"), ("#"+"DEB758", "#A88F5B"),
+  ("#"+"DAAF57", "#DEB758"), ("#"+"DEB758", "#DEB758"), ("#"+"A88F5B", "#DEB758"),
   ("#"+"F5F7FA", "#F7F8FA"), ("#"+"F7F8FA", "#F7F8FA"),
   ("#"+"C4CDD3", "#AEB5BD"), ("#"+"AEB5BD", "#AEB5BD"),
-  ("#"+"7FB2DC", "#7FB2DC"), ("#"+"A88F5B", "#A88F5B"),
+  ("#"+"7FB2DC", "#7FB2DC"), ("#"+"A88F5B", "#DEB758"),
   ("#"+"14100A", "#14100A"), ("#"+"0A0D12", "#0A0D12"),
   ("#"+"0F151C", "#0F151C"), ("#"+"72d0d8", "#7FB2DC"),
   ("#"+"89949e", "#AEB5BD"), ("#"+"59636B", "#AEB5BD"),
-  ("#"+"e8b83f", "#A88F5B"), ("#"+"4bbbc6", "#7FB2DC"),
+  ("#"+"e8b83f", "#DEB758"), ("#"+"4bbbc6", "#7FB2DC"),
   ("#"+"080d12", "#0A0D12"), ("#"+"111820", "#0F151C"),
   ("#"+"151e27", "#0F151C"), ("#"+"f4f5f7", "#F7F8FA"),
   ("#"+"aeb7c0", "#AEB5BD"), ("#"+"101419", "#14100A"),
