@@ -58,3 +58,38 @@ button,.btn,.button,.cta,.primary-button,.btn-primary,.button-primary{background
 hr,.divider,.separator{border-color:var(--pbos-line-gold-strong)}input,textarea,select{background:var(--hm-surface);color:var(--hm-text);border-color:var(--border)}::placeholder{color:var(--pbos-muted)}:focus-visible{outline-color:var(--hm-gold)}
 
 }
+
+
+/* Assinatura tipográfica */
+html body .brand-name,
+html body .site-header .brand-name{
+  display:inline-block;
+  font-family:'Orbitron',sans-serif;
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.2;
+  background:linear-gradient(90deg,var(--pbos-text) 0 43%,var(--pbos-blue) 43% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+html body .pbos-footer-signature,
+html body .signature{
+  font-family:'Orbitron',sans-serif;
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+html body .pbos-footer-signature{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--pbos-text) 0 19%,var(--pbos-blue) 19% 44%,var(--pbos-muted) 44% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+@media(max-width:600px){
+  html body .brand-name,
+  html body .site-header .brand-name{font-size:clamp(15px,4.4vw,22px);letter-spacing:-.045em}
+  html body .pbos-footer-signature{letter-spacing:-.04em}
+}

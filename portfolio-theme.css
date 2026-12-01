@@ -1029,3 +1029,38 @@ html[lang="pt-BR"] body main > .shell > nav.actions > .action-card{
   }
 }
 .site-footer{padding-bottom:calc(var(--fab-size) * 2 + 48px + env(safe-area-inset-bottom))}
+
+
+/* Assinatura tipográfica */
+html body .brand-name,
+html body .site-header .brand-name{
+  display:inline-block;
+  font-family:'Orbitron',sans-serif;
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.2;
+  background:linear-gradient(90deg,var(--pbos-text) 0 43%,var(--pbos-blue) 43% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+html body .pbos-footer-signature,
+html body .signature{
+  font-family:'Orbitron',sans-serif;
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+html body .pbos-footer-signature{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--pbos-text) 0 19%,var(--pbos-blue) 19% 44%,var(--pbos-muted) 44% 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+@media(max-width:600px){
+  html body .brand-name,
+  html body .site-header .brand-name{font-size:clamp(15px,4.4vw,22px);letter-spacing:-.045em}
+  html body .pbos-footer-signature{letter-spacing:-.04em}
+}
