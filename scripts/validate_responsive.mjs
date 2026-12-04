@@ -52,7 +52,7 @@ for (const file of files) {
   }
   pages.push({ route, testRoute });
 }
-const sizes = [{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1024,height:900},{width:1440,height:900}];
+const sizes = [{width:320,height:800},{width:375,height:812},{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1024,height:900},{width:1280,height:900},{width:1440,height:900}];
 const browser = await chromium.launch({headless:true});
 let checked = 0;
 const evidenceDir = path.resolve("artifacts/responsive-audit");
