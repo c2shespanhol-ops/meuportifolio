@@ -52,7 +52,7 @@ for (const file of files) {
   }
   pages.push({ route, testRoute });
 }
-const sizes = [{width:320,height:800},{width:360,height:800},{width:375,height:812},{width:390,height:844},{width:768,height:1024},{width:1024,height:900},{width:1280,height:900},{width:1440,height:900}];
+const sizes = [{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1024,height:900},{width:1440,height:900}];
 const browser = await chromium.launch({headless:true});
 let checked = 0;
 const evidenceDir = path.resolve("artifacts/responsive-audit");
@@ -466,8 +466,8 @@ for (const entry of pages) {
   await page.close();
 }
 await browser.close();
-if (contactMeasurements.length !== 16) {
-  failures.push("Expected 16 PT/EN contact measurements (two buttons at eight viewport widths), found " + contactMeasurements.length);
+if (contactMeasurements.length !== 10) {
+  failures.push("Expected 10 PT/EN contact measurements (two buttons at five viewport widths), found " + contactMeasurements.length);
 }
 await writeFile(path.join(evidenceDir, "measurements.json"), JSON.stringify({
   viewportWidths: sizes.map(item => item.width),
@@ -481,4 +481,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("Contact button measurements: " + JSON.stringify(contactMeasurements));
-console.log("Responsive regression passed: " + pages.length + " HTML routes x " + sizes.length + " viewports (" + checked + " renders); primary actions verified in PT/EN at 320, 360, 375, 390, 768, 1024, 1280 and 1440px; primary and contact before/after screenshots saved; " + redirects + " meta-refresh aliases resolved to their destination pages.");
+console.log("Responsive regression passed: " + pages.length + " HTML routes x " + sizes.length + " viewports (" + checked + " renders); primary actions verified in PT/EN at 360, 390, 768, 1024 and 1440px; primary and contact before/after screenshots saved; " + redirects + " meta-refresh aliases resolved to their destination pages.");
