@@ -15,7 +15,7 @@
 .sim-chart .chart-sub{margin:0 0 18px;color:var(--pbos-muted);font-size:11px}
 .pie-layout{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .pie-graphic{width:178px;height:178px;flex:0 0 178px;border-radius:50%;background:conic-gradient(var(--pbos-surface) 0 65%,var(--pbos-gold) 65% 77.6%,var(--pbos-muted) 77.6% 100%);position:relative}
-.pie-graphic:after{content:'1.000 cupons';white-space:pre;position:absolute;inset:31px;border-radius:50%;background:var(--pbos-bg);display:grid;place-content:center;text-align:center;color:var(--pbos-text);font:600 16px 'DM Sans',Arial;line-height:1.35}
+.pie-graphic:after{content:'1,000 coupons';white-space:pre;position:absolute;inset:31px;border-radius:50%;background:var(--pbos-bg);display:grid;place-content:center;text-align:center;color:var(--pbos-text);font:600 16px 'DM Sans',Arial;line-height:1.35}
 .chart-legend{display:grid;gap:10px;flex:1;min-width:160px}
 .chart-legend div{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:start;color:var(--pbos-muted);font-size:11px}
 .chart-legend i{width:9px;height:9px;border-radius:2px;margin-top:4px}.chart-legend b{color:var(--pbos-text);font-size:11px}
@@ -141,7 +141,7 @@ body main,body header,body footer,body .wrap{background:var(--pbos-bg)!important
 <div class="doc-grid">
 <div class="doc-visual">
 <h3 class="pt">Fluxo de decisão operacional</h3><h3 class="en">Operational decision flow</h3>
-<svg viewBox="0 0 520 340" role="img" aria-label="Fluxo operacional de agendamento assistido">
+<svg viewBox="0 0 520 340" role="img" aria-label="Assisted-booking operational flow">
 <defs><marker id="arr06" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#e8b83f" stroke-width="1.2"/></marker></defs>
 <g fill="#111820" stroke="#e8b83f" stroke-width="1.2">
 <rect x="155" y="10" width="210" height="42" rx="5"/><rect x="155" y="82" width="210" height="42" rx="5"/>
@@ -178,15 +178,15 @@ body main,body header,body footer,body .wrap{background:var(--pbos-bg)!important
 <div class="sim-chart">
 <h4 class="pt">Distribuição estimada após a iniciativa</h4><h4 class="en">Estimated distribution after the initiative</h4>
 <p class="chart-sub pt">Destino hipotético de 1.000 cupons elegíveis</p><p class="chart-sub en">Hypothetical outcome for 1,000 eligible coupons</p>
-<div class="pie-layout"><div class="pie-graphic" role="img" aria-label="650 utilizados, 126 cancelados e 224 não utilizados em até sete dias"></div><div class="chart-legend"><div><i style="background:var(--pbos-surface)"></i><span><span class="pt">Utilizados em até 7 dias</span><span class="en">Redeemed within 7 days</span></span><b>650 · 65%</b></div><div><i style="background:var(--pbos-gold)"></i><span><span class="pt">Cancelados ou desistências</span><span class="en">Cancelled or withdrawn</span></span><b>126 · 12,6%</b></div><div><i style="background:var(--pbos-muted)"></i><span><span class="pt">Não utilizados em até 7 dias, sem cancelamento</span><span class="en">Not redeemed within 7 days, not cancelled</span></span><b>224 · 22,4%</b></div></div></div>
+<div class="pie-layout"><div class="pie-graphic" role="img" aria-label="650 redeemed, 126 cancelled and 224 not redeemed within seven days"></div><div class="chart-legend"><div><i style="background:var(--pbos-surface)"></i><span><span class="pt">Utilizados em até 7 dias</span><span class="en">Redeemed within 7 days</span></span><b>650 · 65%</b></div><div><i style="background:var(--pbos-gold)"></i><span><span class="pt">Cancelados ou desistências</span><span class="en">Cancelled or withdrawn</span></span><b>126 · 12,6%</b></div><div><i style="background:var(--pbos-muted)"></i><span><span class="pt">Não utilizados em até 7 dias, sem cancelamento</span><span class="en">Not redeemed within 7 days, not cancelled</span></span><b>224 · 22,4%</b></div></div></div>
 </div>
 <div class="sim-chart">
 <h4 class="pt">Comparação estimada: antes e depois</h4><h4 class="en">Estimated comparison: before and after</h4>
 <p class="chart-sub pt">Volumes simulados, em dois períodos com 1.000 cupons cada</p><p class="chart-sub en">Simulated volumes, in two periods with 1,000 coupons each</p>
 <div class="bar-chart">
-<div class="bar-group"><div class="bar-title pt">Cupons utilizados em até 7 dias</div><div class="bar-title en">Coupons redeemed within 7 days</div><div class="bar-pair"><span>Antes</span><div class="bar-track"><i class="bar-fill before" style="width:76.92%"></i></div><b class="bar-value">500</b></div><div class="bar-pair"><span>Depois</span><div class="bar-track"><i class="bar-fill after" style="width:100%"></i></div><b class="bar-value">650</b></div></div>
-<div class="bar-group"><div class="bar-title pt">Cancelamentos e desistências</div><div class="bar-title en">Cancellations and withdrawals</div><div class="bar-pair"><span>Antes</span><div class="bar-track"><i class="bar-fill before" style="width:30.77%"></i></div><b class="bar-value">200</b></div><div class="bar-pair"><span>Depois</span><div class="bar-track"><i class="bar-fill after" style="width:19.38%"></i></div><b class="bar-value">126</b></div></div>
-<div class="bar-group"><div class="bar-title pt">Não utilizados em até 7 dias, sem cancelamento</div><div class="bar-title en">Not redeemed within 7 days, not cancelled</div><div class="bar-pair"><span>Antes</span><div class="bar-track"><i class="bar-fill before" style="width:46.15%"></i></div><b class="bar-value">300</b></div><div class="bar-pair"><span>Depois</span><div class="bar-track"><i class="bar-fill after" style="width:34.46%"></i></div><b class="bar-value">224</b></div></div>
+<div class="bar-group"><div class="bar-title pt">Cupons utilizados em até 7 dias</div><div class="bar-title en">Coupons redeemed within 7 days</div><div class="bar-pair"><span>Before</span><div class="bar-track"><i class="bar-fill before" style="width:76.92%"></i></div><b class="bar-value">500</b></div><div class="bar-pair"><span>After</span><div class="bar-track"><i class="bar-fill after" style="width:100%"></i></div><b class="bar-value">650</b></div></div>
+<div class="bar-group"><div class="bar-title pt">Cancelamentos e desistências</div><div class="bar-title en">Cancellations and withdrawals</div><div class="bar-pair"><span>Before</span><div class="bar-track"><i class="bar-fill before" style="width:30.77%"></i></div><b class="bar-value">200</b></div><div class="bar-pair"><span>After</span><div class="bar-track"><i class="bar-fill after" style="width:19.38%"></i></div><b class="bar-value">126</b></div></div>
+<div class="bar-group"><div class="bar-title pt">Não utilizados em até 7 dias, sem cancelamento</div><div class="bar-title en">Not redeemed within 7 days, not cancelled</div><div class="bar-pair"><span>Before</span><div class="bar-track"><i class="bar-fill before" style="width:46.15%"></i></div><b class="bar-value">300</b></div><div class="bar-pair"><span>After</span><div class="bar-track"><i class="bar-fill after" style="width:34.46%"></i></div><b class="bar-value">224</b></div></div>
 </div>
 </div>
 </div>
