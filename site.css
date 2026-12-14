@@ -720,3 +720,16 @@ html body .contact-box .contact-actions > a.action-card svg{
   font-family:'Montserrat',Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   font-weight:300;
 }
+
+/* Mobile header role: keep one line where the brand column allows it. */
+@media (min-width:361px) and (max-width:430px) {
+  .site-header .brand-role {
+    font-size:12px;
+    white-space:nowrap;
+  }
+}
+@media (max-width:360px) {
+  .site-header .brand-role {
+    white-space:normal;
+  }
+}
