@@ -259,17 +259,6 @@ details.more .rows{padding:0 14px 8px}
 .company .cases:has(> .case:only-child) .case{max-width:560px}
 @media(max-width:960px){.actions{grid-template-columns:1fr}.about{grid-template-columns:1fr}.about-photo{width:160px}.about-photo figcaption{display:none}}
 
-/* Gráfico de amostra (dados fictícios), sempre identificado como ilustração */
-.sample-chart{margin:22px 0 0;padding:22px;border:1px dashed var(--line-gold);border-radius:var(--radius);background:var(--surface)}
-.sample-chart figcaption{font:600 16px/1.3 var(--font-head);color:var(--text);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sample-chart .badge{font:700 12px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold);padding:6px 10px;border-radius:99px}
-.sample-chart svg{display:block;width:100%;max-width:560px;height:auto;color:var(--muted)}
-.sample-chart svg text{font-size:12px;fill:var(--muted);font-family:var(--font-body)}
-.sample-chart .legend{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted);margin-top:8px}
-.sample-chart .k{display:inline-block;width:22px;height:0;border-top:3px solid var(--gold);vertical-align:middle;margin-right:6px}
-.sample-chart .k.ideal{border-top:2px dashed var(--muted)}
-.sample-chart .note{margin-top:14px;font-size:14px;color:var(--muted)}
-.sample-chart .note b{color:var(--text)}
 
 /* Carrossel de cases: rolagem nativa com snap (funciona sem JS), filtro por empresa e controles acessíveis */
 .cases-carousel{margin-top:8px}
@@ -730,4 +719,17 @@ html body .contact-box .contact-actions > a.action-card svg{
 .site-header .brand-role{
   font-family:'Montserrat',Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   font-weight:300;
+}
+
+/* Mobile header role: keep one line where the brand column allows it. */
+@media (min-width:361px) and (max-width:430px) {
+  .site-header .brand-role {
+    font-size:12px;
+    white-space:nowrap;
+  }
+}
+@media (max-width:360px) {
+  .site-header .brand-role {
+    white-space:normal;
+  }
 }
