@@ -119,7 +119,7 @@ jobs:
           pt_text="$(pdftotext _site/cv/Cleyton-Hespanhol-Product-Owner-PT.pdf -)"
           en_text="$(pdftotext _site/cv/Cleyton-Hespanhol-Product-Owner-EN.pdf -)"
           for content in "$pt_text" "$en_text"; do
-            grep -Fq "Product Owner | UX" <<< "$content"
+            grep -Fq "Product Operations | UX Operations" <<< "$content"
             grep -Fq "Maricá" <<< "$content"
             grep -Fq "+55 (21) 98631-4378" <<< "$content"
             if grep -Eiq "Niterói|PRODUTO DIGITAL" <<< "$content"; then
@@ -128,9 +128,9 @@ jobs:
             fi
           done
           printf '%s\n' "PT PDF proof:"
-          grep -E "Product Owner \\| UX|Maricá|\\+55 \\(21\\) 98631-4378" <<< "$pt_text"
+          grep -E "Product Operations \\| UX Operations|Maricá|\\+55 \\(21\\) 98631-4378" <<< "$pt_text"
           printf '%s\n' "EN PDF proof:"
-          grep -E "Product Owner \\| UX|Maricá|\\+55 \\(21\\) 98631-4378" <<< "$en_text"
+          grep -E "Product Operations \\| UX Operations|Maricá|\\+55 \\(21\\) 98631-4378" <<< "$en_text"
           pt_info="$(pdfinfo _site/cv/Cleyton-Hespanhol-Product-Owner-PT.pdf)"
           en_info="$(pdfinfo _site/cv/Cleyton-Hespanhol-Product-Owner-EN.pdf)"
           if grep -Eiq '98631|5521986314378' <<< "$pt_info$en_info"; then
@@ -366,8 +366,8 @@ jobs:
             curl -fsSL "$base/" > /tmp/pt.html || return 1
             curl -fsSL "$base/en/" > /tmp/en.html || return 1
             curl -fsSL "$base/cv/cv-pt.html" > /tmp/cv.html || return 1
-            grep -q "Cleyton Hespanhol | Product Owner | UX" /tmp/pt.html || return 1
-            grep -q "Product Owner | UX" /tmp/en.html || return 1
+            grep -q "Cleyton Hespanhol | Product Operations e UX Operations, com atuação em Product Ownership." /tmp/pt.html || return 1
+            grep -q "Product Operations and UX Operations, with hands-on work in Product Ownership." /tmp/en.html || return 1
             grep -q "undefined</main>" /tmp/en.html && return 1
             curl -fsSL "$base/cv/Cleyton-Hespanhol-Product-Owner-PT.pdf" -o /tmp/cv-pt.pdf || return 1
             curl -fsSL "$base/cv/Cleyton-Hespanhol-Product-Owner-EN.pdf" -o /tmp/cv-en.pdf || return 1
