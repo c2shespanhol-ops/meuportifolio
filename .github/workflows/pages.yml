@@ -366,8 +366,8 @@ jobs:
             curl -fsSL "$base/" > /tmp/pt.html || return 1
             curl -fsSL "$base/en/" > /tmp/en.html || return 1
             curl -fsSL "$base/cv/cv-pt.html" > /tmp/cv.html || return 1
-            grep -q "Cleyton Hespanhol | Product Operations e UX Operations, com atuação em Product Ownership." /tmp/pt.html || return 1
-            grep -q "Product Operations and UX Operations, with hands-on work in Product Ownership." /tmp/en.html || return 1
+            grep -q "Cleyton Hespanhol | Product Operations | UX Operations" /tmp/pt.html || return 1
+            grep -q "Product Operations | UX Operations" /tmp/en.html || return 1
             grep -q "undefined</main>" /tmp/en.html && return 1
             curl -fsSL "$base/cv/Cleyton-Hespanhol-Product-Owner-PT.pdf" -o /tmp/cv-pt.pdf || return 1
             curl -fsSL "$base/cv/Cleyton-Hespanhol-Product-Owner-EN.pdf" -o /tmp/cv-en.pdf || return 1
