@@ -21,7 +21,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 ## 2. Leitura transversal
 
-### Case 03 · Assistente Virtual Institucional
+### Case 01 · Assistente Virtual Institucional
 
 **Sinais principais:** Product Discovery, visão de produto, personas, jornada, arquitetura conversacional, requisitos e prototipação.
 
@@ -29,7 +29,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 **Limite:** separar evidência histórica de artefatos de Discovery reconstruídos posteriormente.
 
-### Case 01 · Governança de Produto / Lead Time
+### Case 02 · Governança de Produto / Lead Time
 
 **Sinais principais:** problema operacional, Jira, Kanban, fluxo, priorização, SLA, acompanhamento, decisão baseada em dados, validação e Lead Time.
 
@@ -37,7 +37,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 **Ajuste realizado:** a descrição de papel foi alterada de “Product Owner | UX” para **Product Operations | UX**, evitando sugerir ownership formal que não está comprovado historicamente.
 
-### Case 04 · Habitat
+### Case 03 · Habitat
 
 **Sinais principais:** CX + Produto + Scrum, SaaS, personas, jornadas, Discovery, decomposição, priorização, Product Backlog, Refinement, Planning, Daily, Review, Retrospective, validação, Customer Insights e Stakeholder Influence.
 
@@ -45,7 +45,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 **Limite:** a priorização final de novas funcionalidades permanecia com o proprietário do produto; o case não representa ownership formal exclusivo de PO/Scrum Master.
 
-### Case 05 · SHV Energy
+### Case 04 · SHV Energy
 
 **Sinais principais:** Customer Onboarding, Customer Journey, monitoramento preventivo, risco operacional, Salesforce, validação, histórico de consumo, handoff e coordenação entre áreas.
 
@@ -53,7 +53,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 **Limite:** não forçar linguagem de Product Management onde a evidência é predominantemente operacional.
 
-### Case 02 · PAV Receita Federal
+### Case 05 · PAV Receita Federal
 
 **Sinais principais:** Service Discovery, Citizen Journey, Benchmarking, Requirements Gathering, Operational Readiness, Stakeholder Management, Implementation Support e User Validation.
 
@@ -83,7 +83,7 @@ A auditoria também avaliou a distinção entre responsabilidade individual, par
 
 - SaaS: principalmente Habitat
 - Scrum: principalmente Habitat
-- Product Metrics / Lead Time: principalmente Case 01
+- Product Metrics / Lead Time: principalmente Case 02
 - Service Design: principalmente PAV
 - Lifecycle / Onboarding: principalmente SHV
 - Product Vision / Strategy / Roadmap: como prática reconstruída em D14, não como ownership histórico transversal
@@ -116,7 +116,7 @@ Esse posicionamento funciona como eixo comum, enquanto cada case preserva sua es
 
 ### F1 · Nomenclatura de papel
 
-Os cases devem distinguir Product Owner/prática de PO, Product/Service/UX e Operação/CX de acordo com a evidência. O Case 01 foi ajustado para **Product Operations | UX**.
+Os cases devem distinguir Product Owner/prática de PO, Product/Service/UX e Operação/CX de acordo com a evidência. O Case 02 foi ajustado para **Product Operations | UX**.
 
 ### F2 · Participação versus ownership
 
@@ -124,13 +124,13 @@ Foram preservados verbos compatíveis com responsabilidade comprovada: participe
 
 ### F3 · Discovery
 
-Discovery é tratado como investigação do problema e das necessidades antes da solução. Case 03, Habitat e PAV possuem evidências relevantes, cada uma com seu limite de participação.
+Discovery é tratado como investigação do problema e das necessidades antes da solução. Case 01, Habitat e PAV possuem evidências relevantes, cada uma com seu limite de participação.
 
 ### F4 · Priorização
 
 A priorização é qualificada pelo objeto:
 
-- Case 01: demandas operacionais por impacto/valor do usuário.
+- Case 02: demandas operacionais por impacto/valor do usuário.
 - Habitat: temas/conteúdos e participação no trabalho de backlog; decisão final sobre direção do produto e prioridade de novas funcionalidades com o proprietário da empresa.
 - PAV: sem atribuição de priorização da Carta de Serviços ao usuário.
 
@@ -140,7 +140,7 @@ Habitat concentra a principal evidência de prática Scrum e Product Backlog, in
 
 ### F6 · Métricas
 
-As métricas permanecem vinculadas às experiências em que foram observadas. Case 01 concentra Lead Time. Habitat concentra recorrência e resolução. PAV concentra escala de implantação e evidências qualitativas. SHV concentra histórico operacional e monitoramento.
+As métricas permanecem vinculadas às experiências em que foram observadas. Case 02 concentra Lead Time. Habitat concentra recorrência e resolução. PAV concentra escala de implantação e evidências qualitativas. SHV concentra histórico operacional e monitoramento.
 
 ### F7 · Causalidade
 
