@@ -32,6 +32,7 @@
   function init() {
     var rel = relativePath();
     var isEnglish = rel.indexOf("en/") === 0;
+    var isPortuguese = document.documentElement.lang.toLowerCase().indexOf("pt") === 0;
     var en = document.querySelectorAll('[data-lang="en"]');
     var pt = document.querySelectorAll('[data-lang="pt"]');
 
@@ -43,14 +44,14 @@
       a.setAttribute("aria-current", isEnglish ? "page" : "false");
       a.classList.toggle("active", isEnglish);
       if (!a.hasAttribute("title")) a.setAttribute("title", "English");
-      if (!a.hasAttribute("aria-label")) a.setAttribute("aria-label", isEnglish ? "English, current language" : "Mudar para inglês (English)");
+      if (!a.hasAttribute("aria-label")) a.setAttribute("aria-label", isPortuguese ? "Mudar para inglês (English)" : "English, current language");
     });
     pt.forEach(function (a) {
       a.href = base + ptHref;
       a.setAttribute("aria-current", isEnglish ? "false" : "page");
       a.classList.toggle("active", !isEnglish);
       if (!a.hasAttribute("title")) a.setAttribute("title", "Português (Brasil)");
-      if (!a.hasAttribute("aria-label")) a.setAttribute("aria-label", isEnglish ? "Switch to Portuguese (Brazil)" : (a.getAttribute("aria-current") === "page" ? "Português (Brasil), idioma atual" : "Mudar para Português (Brasil)"));
+      if (!a.hasAttribute("aria-label")) a.setAttribute("aria-label", isPortuguese ? (a.getAttribute("aria-current") === "page" ? "Português (Brasil), idioma atual" : "Mudar para Português (Brasil)") : "Switch to Portuguese (Brazil)");
     });
     document.documentElement.lang = isEnglish ? "en" : "pt-BR";
   }
