@@ -1,4 +1,4 @@
-# PBOS D20 | Auditoria Product do Case 02 · PAV Receita Federal
+# PBOS D20 | Auditoria Product do Case 05 · PAV Receita Federal
 
 **Status:** Validated
 **Gate:** Pós-DG-03
@@ -155,7 +155,7 @@ A avaliação positiva relatada por auditor da Receita Federal pode ser usada co
 
 ## 8. Recomendação validada
 
-Atualizar o Case 02 para explicitar quatro sinais de maturidade transferíveis para Product Owner:
+Atualizar o Case 05 para explicitar quatro sinais de maturidade transferíveis para Product Owner:
 
 1. **Problem/Service Discovery e Citizen Journey**
 2. **Benchmarking e adaptação de solução existente**
