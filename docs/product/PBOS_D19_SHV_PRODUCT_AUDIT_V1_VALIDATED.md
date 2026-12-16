@@ -1,4 +1,4 @@
-# PBOS D19 | Auditoria Product do Case 05 · SHV Energy
+# PBOS D19 | Auditoria Product do Case 04 · SHV Energy
 
 **Status:** Validated
 **Gate:** DG-03
@@ -19,7 +19,7 @@ O processo não dependia apenas do registro no Salesforce. O abastecimento tamb�
 ### 4. Data-Informed Decision Making + Cross-functional Coordination
 Os cinco primeiros abastecimentos formavam o histórico necessário para calcular a média de consumo e apoiar o estabelecimento do intervalo de abastecimento automático. A atuação conectava cliente, atendimento, logística, Salesforce e o fluxo de abastecimento.
 
-### 5. O que o Case 05 demonstra profissionalmente
+### 5. O que o Case 04 demonstra profissionalmente
 O case pode evidenciar Customer Onboarding, Customer Journey, Proactive Monitoring, Risk Management, Customer Validation, CRM/Salesforce, Operational Data, Cross-functional Coordination, Process Handoff e Continuous Improvement. Essas competências são transferíveis para Product, mas permanecem ancoradas na experiência operacional real.
 
 ### 6. Limite de posicionamento
@@ -29,4 +29,4 @@ A experiência não deve ser apresentada como atuação formal de Product Owner 
 
 **Auditoria D19 aprovada e validada.**
 
-A atualização pública do Case 05 pode incorporar os quatro sinais de maturidade identificados, preservando a natureza operacional da experiência e seus limites de responsabilidade.
+A atualização pública do Case 04 pode incorporar os quatro sinais de maturidade identificados, preservando a natureza operacional da experiência e seus limites de responsabilidade.
