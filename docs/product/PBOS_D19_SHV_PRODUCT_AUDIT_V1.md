@@ -1,4 +1,4 @@
-# PBOS D19 | Auditoria Product do Case 04 · SHV Energy
+# PBOS D19 | Auditoria Product do Case 05 · SHV Energy
 
 **Status:** Draft para validação
 **Gate:** DG-03
@@ -131,7 +131,7 @@ O processo conectava cliente, atendimento, logística e Salesforce. Isso pode se
 
 ## 9. Recomendação
 
-Atualizar o Case 04 para tornar mais explícitos quatro sinais de maturidade transferíveis para Product Owner:
+Atualizar o Case 05 para tornar mais explícitos quatro sinais de maturidade transferíveis para Product Owner:
 
 1. **Customer Journey e lifecycle thinking**
 2. **Proactive monitoring e risk-based decision making**
@@ -142,4 +142,4 @@ A atualização deve complementar o case existente, não substituir sua natureza
 
 ## 10. Próxima etapa
 
-Submeter estes achados à validação do usuário em blocos de dois pontos. Após validação, atualizar o Case 04 publicamente e registrar o commit.
+Submeter estes achados à validação do usuário em blocos de dois pontos. Após validação, atualizar o Case 05 publicamente e registrar o commit.

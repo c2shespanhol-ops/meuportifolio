@@ -1,4 +1,4 @@
-# PBOS D20 | Registro de Validação da Auditoria Product do Case 05
+# PBOS D20 | Registro de Validação da Auditoria Product do Case 02
 
 **Status:** Validated
 **Gate:** Pós-DG-03
@@ -45,4 +45,4 @@ Também não são criadas métricas de atendimento, satisfação ou deslocamento
 
 ## Resultado
 
-D20 está formalmente encerrado e validado. O Case 05 pode ser utilizado na auditoria transversal D21 como evidência validada.
+D20 está formalmente encerrado e validado. O Case 02 pode ser utilizado na auditoria transversal D21 como evidência validada.

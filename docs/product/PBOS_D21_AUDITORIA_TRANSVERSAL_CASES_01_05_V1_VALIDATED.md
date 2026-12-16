@@ -41,7 +41,7 @@ Foi implementado sistema visual compartilhado para home e Cases 01–05:
 
 ### Ajuste específico
 
-O Case 02 deixou de apresentar “Product Owner | UX” como papel formal da experiência e passou a apresentar **Product Operations | UX**, reduzindo risco de interpretação de ownership formal não comprovado.
+O Case 01 deixou de apresentar “Product Owner | UX” como papel formal da experiência e passou a apresentar **Product Operations | UX**, reduzindo risco de interpretação de ownership formal não comprovado.
 
 ## Governança
 
