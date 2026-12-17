@@ -92,7 +92,7 @@ p{margin:0}
 
 /* Diferenciais com ícone */
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.facts li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--text)}
+.facts li{display:flex;gap:14px;align-items:center;font-size:17px;color:var(--text)}
 .facts svg{width:26px;height:26px;flex:none;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .facts span{color:var(--muted);display:block;font-size:15px}
 
