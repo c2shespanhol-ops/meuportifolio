@@ -252,7 +252,7 @@ details.more .rows{padding:0 14px 8px}
 .about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 .about-photo{margin:0}
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:var(--radius);border:1px solid var(--line-gold)}
-.about-photo figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+.about-photo figcaption{display:block;visibility:visible;opacity:1;margin-top:12px;text-align:center;font-size:14px;font-weight:600;line-height:1.4;color:var(--text)}
 .about-body h2{font-size:clamp(24px,3vw,32px);margin:10px 0 14px}
 .about-text{color:var(--muted);margin-bottom:22px;max-width:42em;font-size:17px}
 .company{margin-top:44px}
