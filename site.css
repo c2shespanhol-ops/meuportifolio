@@ -262,7 +262,7 @@ details.more .rows{padding:0 14px 8px}
 .company-head span{font-size:14px;color:var(--muted)}
 .company .cases{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));max-width:100%}
 .company .cases:has(> .case:only-child) .case{max-width:560px}
-@media(max-width:960px){.actions{grid-template-columns:1fr}.about{grid-template-columns:1fr}.about-photo{width:160px}.about-photo figcaption{display:none}}
+@media(max-width:960px){.actions{grid-template-columns:1fr}.about{grid-template-columns:1fr}.about-photo{width:160px}.about-photo figcaption{display:block}}
 
 
 /* Carrossel de cases: rolagem nativa com snap (funciona sem JS), filtro por empresa e controles acessíveis */
