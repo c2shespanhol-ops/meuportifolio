@@ -38,6 +38,15 @@ for (const page of pages) {
   const policyPath = path.posix.normalize(path.posix.join(path.posix.dirname(page.file), privacyMatch[1].split(/[?#]/)[0]));
   assert.equal(policyPath, english ? "en/privacy.html" : "privacidade.html", `Privacy link path is incorrect: ${page.file} -> ${policyPath}`);
 }
+const analyticsSource = readFileSync(path.join(siteRoot, "portfolio-analytics.js"), "utf8");
+assert.match(analyticsSource, /portfolio_case_view/);
+assert.match(analyticsSource, /portfolio_case_open/);
+assert.match(analyticsSource, /portfolio_document_download/);
+assert.match(analyticsSource, /portfolio_contact_click/);
+assert.match(analyticsSource, /portfolio_language_switch/);
+assert.match(analyticsSource, /function trackEvent[\\s\\S]*hasConsent\\(\\)/);
+assert.doesNotMatch(analyticsSource, /cleyton\\.s\\.hespanhol@gmail\\.com|5521986314378/);
+
 const ptPolicy = readFileSync(path.join(siteRoot, "privacidade.html"), "utf8");
 const enPolicy = readFileSync(path.join(siteRoot, "en/privacy.html"), "utf8");
 assert.match(ptPolicy, /currículo em PDF[\s\S]*telefone e e-mail/i);
