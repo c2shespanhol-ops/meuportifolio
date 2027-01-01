@@ -44,8 +44,8 @@ assert.match(analyticsSource, /portfolio_case_open/);
 assert.match(analyticsSource, /portfolio_document_download/);
 assert.match(analyticsSource, /portfolio_contact_click/);
 assert.match(analyticsSource, /portfolio_language_switch/);
-assert.match(analyticsSource, /function trackEvent[\\s\\S]*hasConsent\\(\\)/);
-assert.doesNotMatch(analyticsSource, /cleyton\\.s\\.hespanhol@gmail\\.com|5521986314378/);
+assert.match(analyticsSource, /function trackEvent[\s\S]*hasConsent\(\)/);
+assert.doesNotMatch(analyticsSource, /cleyton\.s\.hespanhol@gmail\.com|5521986314378/);
 
 const ptPolicy = readFileSync(path.join(siteRoot, "privacidade.html"), "utf8");
 const enPolicy = readFileSync(path.join(siteRoot, "en/privacy.html"), "utf8");
@@ -53,6 +53,10 @@ assert.match(ptPolicy, /currículo em PDF[\s\S]*telefone e e-mail/i);
 assert.match(ptPolicy, /link wa\.me[\s\S]*abre uma conversa/i);
 assert.match(enPolicy, /resume PDF[\s\S]*phone number and email address/i);
 assert.match(enPolicy, /wa\.me link[\s\S]*opens a conversation/i);
+assert.match(ptPolicy, /abertura e visualização de cases[\s\S]*downloads de documentos[\s\S]*cliques nos canais de contato/i);
+assert.match(enPolicy, /case openings and views[\s\S]*document downloads[\s\S]*clicks on contact channels/i);
+assert.match(ptPolicy, /não identifica automaticamente o cargo, a empresa ou o perfil profissional/i);
+assert.match(enPolicy, /does not automatically identify the job title, employer or professional profile/i);
 
 const browser = await chromium.launch({ headless: true });
 const analyticsPattern = /googletagmanager\.com|google-analytics\.com|counter\.dev/i;
