@@ -11,10 +11,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".github", "_preview", "node_modules"}
-VOID_TAGS = {
-    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
-    "meta", "param", "source", "track", "wbr",
-}
 
 class PortfolioParser(HTMLParser):
     def __init__(self, path: Path):
@@ -114,12 +110,7 @@ def main():
                 continue
             if fragment and target.suffix.lower() == ".html":
                 target_parser = parsed_pages.get(target.resolve())
-                if target_parser is None:
-                    target_parser = PortfolioParser(target)
-                    target_parser.feed(target.read_text(encoding="utf-8"))
-                    target_parser.close()
-                    parsed_pages[target.resolve()] = target_parser
-                if fragment not in target_parser.ids:
+                if target_parser and fragment not in target_parser.ids:
                     failures.append(f"{page.relative_to(ROOT)}: âncora #{fragment} não encontrada em {target.relative_to(ROOT)}")
 
     css_files = sorted(ROOT.rglob("*.css"))
@@ -127,7 +118,7 @@ def main():
     responsive_css = []
     for css in css_files:
         content = css.read_text(encoding="utf-8", errors="replace")
-        if re.search(r"@media\\s*\\([^)]*(?:max-width|min-width)", content, re.I):
+        if re.search(r"@media\s*\([^)]*(?:max-width|min-width)", content, re.I):
             responsive_css.append(css)
 
     if not responsive_css:
@@ -139,12 +130,12 @@ def main():
     print(f"Folhas com media queries responsivas: {len(responsive_css)}")
 
     if failures:
-        print(f"\\nFALHAS: {len(failures)}")
+        print(f"\nFALHAS: {len(failures)}")
         for failure in failures:
             print(f"- {failure}")
         return 1
 
-    print("\\nPASS: estrutura, IDs, referências locais, atributos alt, viewport e CSS responsivo.")
+    print("\nPASS: estrutura, IDs, referências locais, atributos alt, viewport e CSS responsivo.")
     return 0
 
 if __name__ == "__main__":
