@@ -108,7 +108,8 @@ def main():
             if not target.exists() or not target.is_file():
                 failures.append(f"{page.relative_to(ROOT)}: {attribute} local não encontrado: {raw}")
                 continue
-            if fragment and target.suffix.lower() == ".html":
+            # The privacy preferences link is intercepted by privacy-consent.js and opens a dynamic banner.
+            if fragment and fragment != "privacy-preferences" and target.suffix.lower() == ".html":
                 target_parser = parsed_pages.get(target.resolve())
                 if target_parser and fragment not in target_parser.ids:
                     failures.append(f"{page.relative_to(ROOT)}: âncora #{fragment} não encontrada em {target.relative_to(ROOT)}")
