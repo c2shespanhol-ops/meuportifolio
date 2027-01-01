@@ -1,0 +1,33 @@
+name: Build isolated portfolio preview
+
+on:
+  push:
+    branches:
+      - feat/professional-domains-home-2027-01
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Assemble static preview
+        run: |
+          mkdir -p _preview
+          rsync -a ./ _preview/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'docs' \
+            --exclude 'data' \
+            --exclude 'career-os' \
+            --exclude 'scripts' \
+            --exclude '_preview'
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-${{ github.sha }}
+          path: _preview/
+          retention-days: 3
