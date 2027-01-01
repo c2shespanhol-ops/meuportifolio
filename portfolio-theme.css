@@ -1113,3 +1113,50 @@ html body .case-next .btn{
     flex:1 1 0;
   }
 }
+
+
+/* Professional domains: evidence-led navigation on both portfolio homepages. */
+.professional-domains .domain-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.professional-domains .domain-card{
+  min-width:0;
+  padding:22px;
+  border:1px solid var(--pbos-border,var(--pbos-line));
+  border-radius:16px;
+  background:var(--pbos-surface);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+.professional-domains .domain-index{
+  color:var(--pbos-gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.professional-domains .domain-card h3{
+  margin:0;
+  color:var(--pbos-text);
+  font-size:clamp(17px,2vw,20px);
+}
+.professional-domains .domain-card p{
+  margin:0;
+  color:var(--pbos-muted);
+  line-height:1.65;
+}
+.professional-domains .domain-card a{
+  margin-top:auto;
+  padding-top:8px;
+  color:var(--pbos-blue);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media(max-width:700px){
+  .professional-domains .domain-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .professional-domains .domain-card{padding:18px}
+}
