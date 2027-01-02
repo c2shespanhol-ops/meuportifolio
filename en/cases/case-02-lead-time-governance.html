@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case 01 · Request Flow Governance | Cleyton Hespanhol</title>
-<meta name="description" content="How organizing the request flow reduced response time from approximately one week to up to 48 hours through impact prioritization.">
+<title>Request flow management and lead time reduction | Cleyton S. Hespanhol</title>
+<meta name="description" content="How I organized IT service requests at Maricá City Hall using Jira, Kanban, prioritization and user validation.">
 <meta name="author" content="Cleyton S. Hespanhol">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#080d12">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="en" href="https://c2shespanhol-ops.github.io/meuportifolio/en/cases/case-02-lead-time-governance.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Case 01 · Request flow governance">
-<meta property="og:description" content="From approximately one week to up to 48 hours, with a clear comparison baseline and evidence boundaries.">
+<meta property="og:title" content="Request flow management and lead time reduction">
+<meta property="og:description" content="A visual overview of my contribution, the process and outcomes at Maricá City Hall.">
 <meta property="og:url" content="https://c2shespanhol-ops.github.io/meuportifolio/en/cases/case-02-lead-time-governance.html">
 <meta property="og:image" content="https://c2shespanhol-ops.github.io/meuportifolio/assets/og-cleyton.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,127 +27,352 @@
 <script src="../../portfolio-analytics.js" defer></script>
 <script src="../../portfolio-language.js" defer></script>
 <script src="../../site.js" defer></script>
+<style>
+.case-visual{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) 22px;color:var(--pbos-text)}
+.case-visual .eyebrow{display:block;margin-bottom:12px}
+.case-visual h1,.case-visual h2,.case-visual h3{font-family:Inter,sans-serif;letter-spacing:-.025em}
+.case-visual h1{font-size:clamp(34px,5vw,58px);line-height:1.08;max-width:900px;margin:0 0 18px}
+.case-visual h1 em{color:var(--pbos-gold);font-style:normal}
+.case-visual h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 0 12px}
+.case-visual h3{font-size:18px;line-height:1.25;margin:0 0 8px}
+.case-visual p{color:var(--pbos-muted);line-height:1.7}
+.case-visual .intro{font-size:18px;max-width:820px;margin:0 0 20px}
+.case-visual .meta-line{font-size:13px;margin:0 0 30px}
+.case-visual .hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:18px;align-items:stretch}
+.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:22px}
+.case-visual .metric-panel{display:flex;flex-direction:column;justify-content:center}
+.case-visual .metric{font-size:clamp(42px,6vw,64px);font-weight:700;line-height:1;color:var(--pbos-gold);letter-spacing:-.04em}
+.case-visual .metric-label{font-size:13px;color:var(--pbos-text);margin-top:8px}
+.case-visual .metric-note{font-size:12px;margin-top:12px}
+.case-visual .map-section,.case-visual .process-section,.case-visual .evidence-section{margin-top:54px}
+.case-visual .section-intro{max-width:760px;margin:0 0 22px}
+.case-visual .mindmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.case-visual .map-connectors{grid-column:1/-1;display:block;width:100%;height:28px;overflow:visible}
+.case-visual .map-connectors path{fill:none;stroke:var(--pbos-gold-alpha-220);stroke-width:2;vector-effect:non-scaling-stroke}
+.case-visual .map-connectors .mobile{display:none}
+.case-visual .map-node:after{content:"";position:absolute;top:-12px;left:50%;height:12px;border-left:1px solid var(--pbos-gold-alpha-220)}
+.case-visual .map-node{position:relative;min-width:0}
+.case-visual .map-node:before{content:"";display:block;width:24px;height:3px;background:var(--pbos-gold);margin-bottom:14px;border-radius:2px}
+.case-visual .map-node p{font-size:14px;margin:0}
+.case-visual .map-center{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pbos-bg);border:1px solid var(--pbos-gold);border-radius:12px;padding:20px;margin-bottom:2px}
+.case-visual .map-center strong{font-size:19px;max-width:700px;line-height:1.35}
+.case-visual .map-center span{display:block;color:var(--pbos-gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.case-visual .map-node ul{margin:10px 0 0;padding-left:18px;color:var(--pbos-muted);font-size:13px;line-height:1.65}
+.case-visual .flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:flow}
+.case-visual .flow-step{counter-increment:flow;position:relative;padding:18px}
+.case-visual .flow-step:before{content:counter(flow,decimal-leading-zero);display:block;color:var(--pbos-gold);font-size:12px;font-weight:700;margin-bottom:10px}
+.case-visual .flow-step p{font-size:13px;margin:0}
+.case-visual .flow-step strong{display:block;margin-bottom:6px}
+.case-visual .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-visual .result-card{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:22px}
+.case-visual .result-card strong{display:block;font-size:32px;color:var(--pbos-gold);line-height:1.1}
+.case-visual .result-card p{font-size:13px;margin:8px 0 0}
+.case-visual .caveat{font-size:12px;border-left:2px solid var(--pbos-gold);padding:10px 14px;margin-top:16px}
+.case-visual .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.case-visual .evidence-card{display:block;text-decoration:none}
+.case-visual .evidence-card strong{display:block;color:var(--pbos-text);margin-bottom:5px}
+.case-visual .evidence-card span{display:block;color:var(--pbos-muted);font-size:13px;line-height:1.5}
+.case-visual .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.case-visual .actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--pbos-gold);border-radius:8px;color:var(--pbos-gold);text-decoration:none;font-weight:600;font-size:14px}
+.case-visual .actions a.primary{background:var(--pbos-gold);color:var(--pbos-bg)}
+.case-visual .scope-note{font-size:13px;margin-top:18px}
+.case-visual .tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.case-visual .tag-list span{font-size:12px;padding:7px 10px;border:1px solid var(--pbos-gold-alpha-220);border-radius:99px;color:var(--pbos-muted)}
+@media(max-width:760px){.case-visual .hero-grid{grid-template-columns:1fr}.case-visual .mindmap{grid-template-columns:1fr 1fr}.case-visual .map-connectors .desktop{display:none}.case-visual .map-connectors .mobile{display:block}.case-visual .map-center{grid-column:1/-1}.case-visual .flow-grid{grid-template-columns:1fr 1fr}.case-visual .evidence-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.case-visual .mindmap,.case-visual .flow-grid,.case-visual .result-grid{grid-template-columns:1fr}.case-visual .map-center{grid-column:1}.case-visual .map-connectors{display:none}.case-visual .map-node:after{display:none}.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{padding:18px}}
+
+/* Responsive reading and device capabilities */
+.case-visual{
+  width:min(100%,1120px);
+  padding-left:max(clamp(16px,3.5vw,32px),env(safe-area-inset-left));
+  padding-right:max(clamp(16px,3.5vw,32px),env(safe-area-inset-right));
+}
+.case-visual section{min-width:0;scroll-margin-top:88px}
+.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,
+.case-visual .result-card,.case-visual .evidence-card{min-width:0}
+.case-visual .intro{font-size:clamp(1rem,0.96rem + .25vw,1.125rem)}
+.case-visual .meta-line,.case-visual .metric-note,.case-visual .map-node ul,
+.case-visual .flow-step p,.case-visual .result-card p,.case-visual .evidence-card span,
+.case-visual .scope-note{font-size:max(.75rem, .8em)}
+.case-visual .actions a{min-height:48px;max-width:100%;text-align:center}
+.case-visual .map-connectors{pointer-events:none}
+@media(max-width:1024px){
+  .case-visual .mindmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-visual .map-connectors .desktop{display:none}
+  .case-visual .map-connectors .mobile{display:block}
+  .case-visual .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-visual .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(200px,.85fr)}
+}
+@media(max-width:600px){
+  .case-visual{padding-top:28px;padding-bottom:40px}
+  .case-visual .hero-grid,.case-visual .mindmap,.case-visual .flow-grid,.case-visual .result-grid,
+  .case-visual .evidence-grid{grid-template-columns:minmax(0,1fr)}
+  .case-visual .map-center{grid-column:1}
+  .case-visual .map-connectors{display:none}
+  .case-visual .map-node:after{display:none}
+  .case-visual .map-node,.case-visual .flow-step,.case-visual .hero-panel,
+  .case-visual .result-card,.case-visual .evidence-card{padding:18px}
+  .case-visual .map-section,.case-visual .process-section,.case-visual .evidence-section{margin-top:40px}
+  .case-visual h1{font-size:clamp(2rem,8vw,2.65rem)}
+  .case-visual h2{font-size:clamp(1.5rem,6vw,2rem)}
+  .case-visual .metric{font-size:clamp(2.75rem,13vw,4rem)}
+  .case-visual .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .case-visual .actions a{width:100%}
+}
+@media(max-width:360px){
+  .case-visual{padding-left:14px;padding-right:14px}
+  .case-visual .tag-list{gap:6px}
+  .case-visual .tag-list span{font-size:12px}
+  .case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,
+  .case-visual .result-card,.case-visual .evidence-card{padding:15px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .site-header{position:relative}
+  .case-visual{padding-top:20px}
+  .case-visual .map-section,.case-visual .process-section,.case-visual .evidence-section{margin-top:32px}
+}
+@media(hover:none) and (pointer:coarse){
+  .case-visual .actions a,.case-bar a,.case-visual .evidence-card{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media(prefers-contrast:more){
+  .case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,
+  .case-visual .result-card,.case-visual .evidence-card{border-width:2px}
+}
+@media(forced-colors:active){
+  .case-visual .map-connectors path{stroke:CanvasText}
+  .case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,
+  .case-visual .result-card,.case-visual .evidence-card{border:1px solid CanvasText}
+}
+
+
+/* Clear interaction states for real links and action controls */
+.case-visual a,
+.case-bar a{
+  -webkit-tap-highlight-color:transparent;
+}
+.case-visual .actions a,
+.case-visual .evidence-card,
+.case-bar .back-link,
+.case-bar .lang a{
+  position:relative;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease;
+}
+.case-visual .actions a,
+.case-bar .back-link,
+.case-bar .lang a{
+  cursor:pointer;
+}
+@media(hover:hover) and (pointer:fine){
+  .case-visual .actions a:hover,
+  .case-visual .evidence-card:hover,
+  .case-bar .back-link:hover,
+  .case-bar .lang a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 7px 18px var(--pbos-gold-alpha-220);
+  }
+  .case-visual .actions a.primary:hover{
+    filter:brightness(1.04);
+  }
+}
+.case-visual .actions a:active,
+.case-visual .evidence-card:active,
+.case-bar .back-link:active,
+.case-bar .lang a:active{
+  transform:translateY(0);
+  box-shadow:0 2px 7px var(--pbos-gold-alpha-220);
+}
+.case-visual .actions a:focus-visible,
+.case-visual .evidence-card:focus-visible,
+.case-bar a:focus-visible{
+  outline:3px solid var(--pbos-gold);
+  outline-offset:4px;
+  box-shadow:0 0 0 5px var(--pbos-bg),0 0 0 7px var(--pbos-gold);
+}
+.case-visual .evidence-card{
+  border:1px solid var(--pbos-gold-alpha-220);
+  border-radius:12px;
+}
+@media(hover:none),(pointer:coarse){
+  .case-visual .actions a,
+  .case-visual .evidence-card,
+  .case-bar .back-link,
+  .case-bar .lang a{
+    box-shadow:0 3px 10px var(--pbos-gold-alpha-220);
+  }
+  .case-visual .actions a:active,
+  .case-visual .evidence-card:active,
+  .case-bar .back-link:active,
+  .case-bar .lang a:active{
+    box-shadow:0 1px 4px var(--pbos-gold-alpha-220);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .case-visual .actions a,
+  .case-visual .evidence-card,
+  .case-bar .back-link,
+  .case-bar .lang a{
+    transition:none;
+  }
+  .case-visual .actions a:hover,
+  .case-visual .evidence-card:hover,
+  .case-bar .back-link:hover,
+  .case-bar .lang a:hover{
+    transform:none;
+  }
+}
+
+.case-visual .reasoning-details{margin-top:8px}
+.case-visual .reasoning-details summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--pbos-gold);border-radius:10px;color:var(--pbos-text);font-weight:600;cursor:pointer;list-style:none}
+.case-visual .reasoning-details summary::-webkit-details-marker{display:none}
+.case-visual .reasoning-details summary:focus-visible{outline:3px solid var(--pbos-gold);outline-offset:4px}
+.case-visual .reasoning-details[open] summary{margin-bottom:16px}
+.case-visual .reasoning-list{display:grid;gap:12px}
+.case-visual .reasoning-item{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:20px}
+.case-visual .reasoning-item dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+.case-visual .reasoning-item dt{color:var(--pbos-gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.case-visual .reasoning-item dd{margin:0;color:var(--pbos-muted);font-size:15px;line-height:1.6}
+.case-visual .reasoning-note{margin-top:16px;font-size:14px}
+@media(max-width:700px){.case-visual .reasoning-item dl{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-</svg>
 <a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell case-bar">
+<a class="back-link" href="../index.html">← Portfolio</a>
+<span class="lang" role="group" aria-label="Language"><a data-lang="pt" href="../../case_study_02_leadtime_final.html" lang="pt-BR" hreflang="pt-BR" aria-current="false">PT</a><a data-lang="en" href="case-02-lead-time-governance.html" lang="en" hreflang="en" aria-current="page">EN</a></span>
+</div></header>
+<main id="main" class="case-visual">
+<section aria-labelledby="title">
+<span class="eyebrow">CASE 01 · MARICÁ CITY HALL · PRODUCT OPERATIONS</span>
+<h1 id="title">Request flow management and <em>lead time</em> reduction</h1>
+<p class="intro">I structured IT service request management for the Tax and Fiscal Management Secretariat (SEGET) using Jira, Kanban, prioritization criteria, deadline monitoring and user validation.</p>
+<p class="meta-line">January 2025 to May 2026 · Service request management · Operations and processes</p>
+<div class="hero-grid">
+<div class="hero-panel"><h2>The problem in one sentence</h2><p>Requests arrived without consistent standards, traceability or follow-up. Users could not see where their requests stood, and the team lacked enough visibility to act on bottlenecks.</p><div class="tag-list"><span>Jira</span><span>Kanban</span><span>Impact-based prioritization</span><span>Alignment across teams</span><span>User testing</span></div></div>
+<div class="hero-panel metric-panel"><div class="metric">≈ 71%</div><div class="metric-label">reported lead time reduction</div><p class="metric-note">Approximate comparison from about one week (168h) to up to 48h, based on a survey of the users served.</p></div>
+</div>
+</section>
+<section class="map-section" aria-labelledby="map-title">
+<span class="eyebrow">MIND MAP · EXECUTIVE OVERVIEW</span><h2 id="map-title">The project at a glance</h2><p class="section-intro">The map connects the initial problem to the areas of work and observed outcomes. Start at the center and explore the four branches.</p>
+<div class="mindmap" role="group" aria-label="Project mind map: organize requests, establish governance, monitor execution and validate outcomes.">
+<div class="map-center"><div><span>Central objective</span><strong>Turn scattered requests into a traceable, prioritized journey validated by the user.</strong></div></div>
+<svg class="map-connectors" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><path class="desktop" d="M500 0 V12 H125 V28 M500 12 H375 V28 M500 12 H625 V28 M500 12 H875 V28"/><path class="mobile" d="M500 0 V12 H250 V28 M500 12 H750 V28"/></svg>
 
-<header class="site-header">
-  <div class="shell case-bar">
-    <a class="back-link" href="../index.html"><svg aria-hidden="true" width="18" height="18"><use href="#i-left"/></svg>Portfolio</a>
-    <span class="lang" role="group" aria-label="Language">
-      <a data-lang="pt" href="../../case_study_02_leadtime_final.html" lang="pt-BR" hreflang="pt-BR" aria-current="false">PT</a>
-      <a data-lang="en" href="case-02-lead-time-governance.html" lang="en" hreflang="en" aria-current="page">EN</a>
-    </span>
-  </div>
-</header>
-
-<main id="main" class="case-wrap">
-
-  <section class="case-hero" aria-labelledby="titulo">
-    <span class="eyebrow">Case 01 · Request flow governance</span>
-    <h1 id="titulo">Request flow governance and <em>lead time</em> reduction</h1>
-    <p class="lead">I organized a request flow that had no standard and no deadlines, and started holding IT to the Service Charter. Response time dropped from about one week to up to 48 hours.</p>
-    <p class="reading-time">About 3 min read</p>
-
-    <dl class="summary">
-      <div class="wide"><dt>Reported result</dt><dd class="result-line">71% less lead time: from approximately one week to up to 48 hours</dd></div>
-      <div><dt>Rework</dt><dd>31% less rework · Maricá City Hall</dd></div>
-      <div><dt>Tools</dt><dd>Jira and Kanban</dd></div>
-      <div><dt>Period</dt><dd>January 2025 to May 2026</dd></div>
-      <div><dt>Client</dt><dd>SEGET, Maricá City Hall, served by the Undersecretariat of Planning and Modernization</dd></div>
-    </dl>
-
-    <p class="role-box"><b>My role:</b> I structured the Jira and Kanban workflow, defined prioritization, monitored deadlines, coordinated with IT and validated each delivery with the user. <b>Scope:</b> service request management, including setting prioritization, monitoring the flow and escalating delays. I did not hold the formal Product Owner role.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-problema">
-    <span class="eyebrow">01 · The challenge</span>
-    <h2 id="t-problema">Uncontrolled requests and a slow flow</h2>
-    <div class="pair">
-      <div><h3>Uncontrolled requests</h3><p>Users and stakeholders requested help without a ticket, deadline, owner or way to track progress. In some cases, requests were never completed.</p></div>
-      <div><h3>Users had no visibility</h3><p>Users did not know which stage their request was in or who owned it. While organizing control, I saw that the flow was also slow. I started treating two problems: giving control and finding where the process lost time.</p></div>
-    </div>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-agi">
-    <span class="eyebrow">02 · How I acted</span>
-    <h2 id="t-agi">First I organized the flow. Then I worked on speed.</h2>
-    <ol class="steps">
-      <li><div><b>Understand</b><span>I talked with users and stakeholders and observed the problems that kept repeating in the service.</span></div></li>
-      <li><div><b>Organize</b><span>I structured the flow as a Kanban board in Jira, which made the flow visible: owner, category, priority, status and deadline on each request.</span></div></li>
-      <li><div><b>Prioritize</b><span>I set a selection policy: the criterion was impact and value to the user, not arrival order.</span></div></li>
-      <li><div><b>Track</b><span>I used the IT Service Charter deadline as a service level expectation (SLE) and created an internal 24 hour margin to follow up before the deadline was missed.</span></div></li>
-      <li><div><b>Decide</b><span>When the official deadline was exceeded, I escalated the delay to IT and, when applicable, asked IT to reclassify the request as an incident.</span></div></li>
-      <li><div><b>Analyze bottlenecks</b><span>I looked for the causes of delays before pushing for speed.</span></div></li>
-      <li><div><b>Standardize the input</b><span>I agreed with IT that access requests would come with a screenshot, which removed doubts about how to interpret the request.</span></div></li>
-      <li><div><b>Validate</b><span>I set the user's test as the exit criterion (Definition of Done): the ticket was closed only after the user confirmed the solution.</span></div></li>
-    </ol>
-  <p class="reasoning-note">Each request now had an owner, a deadline and a clear criterion for closing.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-mudou">
-    <span class="eyebrow">03 · What changed</span>
-    <h2 id="t-mudou">Once the flow became visible, bottlenecks emerged</h2>
-    <div class="pair">
-      <div><h3>System access</h3><p>Screenshots clarified which access permissions were required and reduced cases where the access granted differed from what had been requested.</p></div>
-      <div><h3>Technical visits</h3><p>These requests became trackable. When the reference deadline was exceeded, there was evidence to question the handling and ask IT to reclassify the request.</p></div>
-      <div><h3>Users</h3><p>An IT response was no longer the end of the process. The user tested the solution, and only then was the ticket closed.</p></div>
-    </div>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-resultado">
-    <span class="eyebrow">04 · Results and learning</span>
-    <h2 id="t-resultado">Result and lessons</h2>
-    <p>From about 1 week, sometimes up to a month, to up to 48 hours, according to the survey I ran with the users served.</p>
-    <p>31% less rework from incomplete records · Maricá City Hall.</p>
+<article class="map-node"><h3>1. The problem</h3><p>Lack of control and predictability.</p><ul><li>Unstructured intake.</li><li>Limited visibility of status and ownership.</li><li>Delays and rework.</li></ul></article>
+<article class="map-node"><h3>2. Organization</h3><p>Structured intake and workflow.</p><ul><li>Request curation and classification.</li><li>Jira registration and tracking.</li><li>Kanban board with status and owners.</li></ul></article>
+<article class="map-node"><h3>3. Governance</h3><p>Decisions guided by clear criteria.</p><ul><li>Prioritization by impact and need.</li><li>Service Charter deadline as a reference.</li><li>Monitoring and escalation.</li></ul></article>
+<article class="map-node"><h3>4. Validation</h3><p>Focus on effective resolution.</p><ul><li>User tests the delivery.</li><li>Corrections when needed.</li><li>Closure after confirmation.</li></ul></article>
+</div>
+</section>
+<section class="process-section" aria-labelledby="process-title">
+<span class="eyebrow">OPERATIONAL MAP</span><h2 id="process-title">How a request moved through the workflow</h2><p class="section-intro">A simplified sequence of activities described in the project materials. Related activities are grouped for readability; this is not presented as an official count of workflow stages.</p>
+<div class="flow-grid">
+<div class="flow-step"><strong>Intake</strong><p>Employee submits the need through the request portal.</p></div>
+<div class="flow-step"><strong>Curation</strong><p>Planning and Modernization reviews the context, guides the requester and checks the information.</p></div>
+<div class="flow-step"><strong>Classification</strong><p>The request is recorded and classified as an incident or service request, as applicable.</p></div>
+<div class="flow-step"><strong>Technical execution</strong><p>IT receives the request for analysis and execution.</p></div>
+<div class="flow-step"><strong>Monitoring</strong><p>Deadlines and movement are tracked, with follow-up when needed.</p></div>
+<div class="flow-step"><strong>Communication</strong><p>Progress and the technical response are relayed to the user.</p></div>
+<div class="flow-step"><strong>User testing</strong><p>The employee checks whether the access or solution meets the need.</p></div>
+<div class="flow-step"><strong>Closure</strong><p>The ticket is closed after the resolution is confirmed.</p></div>
+</div>
+</section>
+<section class="evidence-section reasoning-section" aria-labelledby="reasoning-title">
+<span class="eyebrow">REASONING AND DECISIONS</span>
+<h2 id="reasoning-title">How I thought through each decision</h2>
+<p class="section-intro">Each decision started from a hypothesis about the cause of the problem. The observations below are the ones recorded in the Discovery report and are not independent measurements.</p>
+<details class="reasoning-details">
+<summary>See the five hypotheses and what was observed</summary>
+<div class="reasoning-list">
+<article class="reasoning-item">
+<h3>1. Active follow-up.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Lead time grew because requests were not actively followed up.</dd></div>
+<div><dt>What I decided</dt><dd>Systematic monitoring, with follow-up triggers.</dd></div>
+<div><dt>Hypothesis</dt><dd>The lack of active follow-up contributed to longer lead times.</dd></div>
+<div><dt>What was observed</dt><dd>Response speed increased.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>2. Standardized information.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Ambiguous information caused rework.</dd></div>
+<div><dt>What I decided</dt><dd>Forms standardized with screenshots of the screens, and standardized documentation.</dd></div>
+<div><dt>Hypothesis</dt><dd>Standardizing information would reduce ambiguity and rework.</dd></div>
+<div><dt>What was observed</dt><dd>Information for execution started to arrive clearer.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>3. Single entry point.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Staff had no clear place to register and follow their request.</dd></div>
+<div><dt>What I decided</dt><dd>A single entry point, curated by the Planning and Modernization Office.</dd></div>
+<div><dt>Hypothesis</dt><dd>A single entry point would improve the user experience.</dd></div>
+<div><dt>What was observed</dt><dd>Staff gained a clear reference to register and follow their request.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>4. Objective criteria.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Follow-up depended on informal contacts, with no criteria to chase a request.</dd></div>
+<div><dt>What I decided</dt><dd>The Service Charter (a document that lists services and their deadlines) as the reference, with an extra operational margin to avoid premature follow-up.</dd></div>
+<div><dt>Hypothesis</dt><dd>Objective criteria would improve the ability to follow up.</dd></div>
+<div><dt>What was observed</dt><dd>The Service Charter became the reference for follow-up and escalation.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>5. Final user validation.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Requests could be closed before they were actually resolved.</dd></div>
+<div><dt>What I decided</dt><dd>The staff member tests the solution before closure.</dd></div>
+<div><dt>Hypothesis</dt><dd>Validating the solution with the user would reduce premature closures.</dd></div>
+<div><dt>What was observed</dt><dd>Inconsistencies started to be identified and fixed before final closure.</dd></div>
+</dl>
+</article>
+</div>
+<p class="reasoning-note">Lesson recorded in the report: efficient processes do not start with technology. They start with understanding people's needs and building governance that can sustain decisions over time.</p>
+</details>
+</section>
+<section class="evidence-section" aria-labelledby="results-title">
+<span class="eyebrow">OUTCOMES AND EVIDENCE BOUNDARIES</span><h2 id="results-title">What changed and what the evidence supports</h2>
+<div class="result-grid">
+<div class="result-card"><strong>≈ 71%</strong><p>Approximate lead time reduction, from about 168 hours to up to 48 hours, based on a survey of the users served.</p></div>
+<div class="result-card"><strong>31%</strong><p>Less rework from incomplete records, an indicator measured at SEGET after the forms were standardized with screenshots of the screens. The historical series is not published on this page.</p></div>
+</div>
+<p class="caveat"><strong>Comparison limits:</strong> the lead time indicator is not a historical series extracted from Jira and does not mean every request was completed within 48 hours. The process changes happened together, so the effect of each intervention cannot be isolated.</p>
 <p>Volume handled: 927 tickets logged between February and December 2025, 777 of them (84%) with a solution delivered: 771 completed and 6 awaiting only user validation.</p>
-<p class="note">Source: internal report of the unit, not published because it contains institutional data.</p>
-    <div class="compare" role="img" aria-label="Reported lead time: approximately 168 hours before and up to 48 hours after workflow organization.">
-      <div class="bar-row"><span class="lab">Before · approximately 1 week</span><div class="track"><span style="width:100%"></span></div><strong class="val">168h</strong></div>
-      <div class="bar-row"><span class="lab">After · up to 48 hours</span><div class="track"><span style="width:28.6%"></span></div><strong class="val">48h</strong></div>
-      <p class="note"><b>Comparison basis:</b> the 71% reduction compares about one week (168 hours) with up to 48 hours, according to the survey I ran with the users served. It is not a historical series from Jira. It does not mean every request was completed within that time.</p>
-    </div>
-    <p style="margin-top:22px">Requests arrived with no standard. After I set the deadline from the Service Charter and started requiring a screenshot in each request, resolution became much faster. Both changes happened together, so I cannot separate the effect of each.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-docs">
-    <span class="eyebrow">05 · Project documents</span>
-    <h2 id="t-docs">Materials produced</h2>
-    <details class="docs" id="project-documents"><summary>View the English supporting documentation</summary>
-    <p>The English documentation consolidates the translated discovery, workflow, governance, stakeholder and learning materials.</p><ul class="doc-links">
-      <li><a href="case-02-operational-discovery-report.html">01 · Operational Discovery Report</a></li>
-      <li><a href="case-02-as-is-to-be-mapping.html">02 · AS IS / TO BE Workflow Mapping</a></li>
-      <li><a href="case-02-service-workflow-design.html">03 · Service Workflow Architecture</a></li>
-      <li><a href="case-02-governance-prioritization-framework.html">04 · Governance and Prioritization Framework</a></li>
-      <li><a href="case-02-decision-escalation-playbook.html">05 · Decision and Escalation Playbook</a></li>
-      <li><a href="case-02-stakeholder-alignment.html">06 · Stakeholder Map and Alignment</a></li>
-      <li><a href="case-02-success-metrics.html">07 · Success Metrics and Process Health</a></li>
-      <li><a href="case-02-lessons-learned.html">08 · Lessons Learned</a></li>
-    </ul>
-    </details>
-  </section>
-
-  <p class="case-count">Reading: 1 of 6 cases.</p>
-
-  <div class="next-case">
-    <a class="btn primary" href="case-03-habitat-saas.html">Next case: Habitat</a>
-    <a class="btn" href="../index.html#cases">Back to case studies</a>
-  </div>
+<p class="note">Source: internal department report, not published because it contains institutional data.</p>
+<div class="hero-panel" style="margin-top:18px"><h3>My contribution</h3><p>I structured the workflow, organized prioritization, monitored deadlines, coordinated communication with the technical team and followed up on user validation. My work focused on operational request management and flow governance, not on holding a formal Product Owner position.</p></div>
+</section>
+<section class="evidence-section" aria-labelledby="docs-title">
+<span class="eyebrow">DEEP DIVE AND EVIDENCE</span><h2 id="docs-title">Explore the process in detail</h2><p class="section-intro">The Discovery Report is the master document. The other materials provide detail on specific parts of the journey and decision-making.</p>
+<div class="actions"><a class="primary" href="case-02-operational-discovery-report.html">Open the full Discovery Report</a></div>
+<div class="evidence-grid" style="margin-top:16px">
+<a class="evidence-card" href="case-02-as-is-to-be-mapping.html"><strong>Before and after journey (AS IS and TO BE)</strong><span>Previous workflow, redesigned journey and process decisions.</span></a>
+<a class="evidence-card" href="case-02-service-workflow-design.html"><strong>Service workflow</strong><span>Stages, controls and validation points.</span></a>
+<a class="evidence-card" href="case-02-governance-prioritization-framework.html"><strong>Governance and prioritization</strong><span>Criteria used to guide decisions and follow-up.</span></a>
+<a class="evidence-card" href="case-02-decision-escalation-playbook.html"><strong>Decision playbook</strong><span>Handling delays, ambiguity and escalations.</span></a>
+<a class="evidence-card" href="case-02-stakeholder-alignment.html"><strong>Stakeholder map</strong><span>Teams involved and responsibilities across the journey.</span></a>
+<a class="evidence-card" href="case-02-success-metrics.html"><strong>Success indicators</strong><span>Main outcome and qualitative dimensions of maturity.</span></a>
+<a class="evidence-card" href="case-02-lessons-learned.html"><strong>Lessons learned</strong><span>Adoption, monitoring, curation and security challenges.</span></a>
+</div>
+<p class="scope-note">The diagrams on this page are visual representations of the process described in the project materials, not official records from Maricá City Hall.</p>
+<div class="actions"><a href="case-03-habitat-saas.html">Next case: Habitat</a><a href="../index.html#cases">Back to case studies</a></div>
+</section>
 <section class="case-next" aria-label="Next step">
-  <div class="case-next-action"><h2>Next step</h2><div class="case-next-links"><a class="btn primary" href="mailto:cleyton.s.hespanhol@gmail.com?subject=Professional%20contact">Contact by email</a><a class="btn" href="https://wa.me/5521986314378?text=Hello%2C%20Cleyton!%20I%27d%20like%20to%20talk%20about%20an%20opportunity.%20Can%20we%20talk%3F" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="btn" href="../index.html#cases">See another case</a></div></div>
+<div class="case-next-action">
+<h2>Next step</h2>
+<div class="case-next-links">
+<a class="btn primary" href="mailto:cleyton.s.hespanhol@gmail.com?subject=Professional%20contact">Contact by email</a>
+<a class="btn" href="https://wa.me/5521986314378?text=Hello%2C%20Cleyton!%20I%27d%20like%20to%20talk%20about%20an%20opportunity.%20Can%20we%20talk%3F" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+</div>
+</div>
 </section>
 </main>
-
-<footer class="site-footer">
-  <div><strong>Cleyton S. Hespanhol</strong> · Product Operations | UX Operations</div>
-  <div>© 2026 Cleyton S. Hespanhol · <a href="https://www.linkedin.com/in/cleyton-hespanhol" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-  <div class="privacy-footer-links"><a href="../privacy.html">Privacy</a><a class="privacy-preferences-link" href="#privacy-preferences">Privacy preferences</a></div>
-</footer>
-<button class="to-top" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+<footer class="site-footer"><div><strong>Cleyton S. Hespanhol</strong> · Product Operations | UX Operations</div><div>© 2026 Cleyton S. Hespanhol · <a href="https://www.linkedin.com/in/cleyton-hespanhol" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="privacy-footer-links"><a href="../privacy.html">Privacy</a><a class="privacy-preferences-link" href="#privacy-preferences">Privacy preferences</a></div></footer>
 <script src="../../privacy-consent.js" data-privacy-href="../privacy.html" defer></script>
 </body>
 </html>
