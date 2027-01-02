@@ -224,6 +224,18 @@
   }
 }
 
+.case-visual .reasoning-details{margin-top:8px}
+.case-visual .reasoning-details summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--pbos-gold);border-radius:10px;color:var(--pbos-text);font-weight:600;cursor:pointer;list-style:none}
+.case-visual .reasoning-details summary::-webkit-details-marker{display:none}
+.case-visual .reasoning-details summary:focus-visible{outline:3px solid var(--pbos-gold);outline-offset:4px}
+.case-visual .reasoning-details[open] summary{margin-bottom:16px}
+.case-visual .reasoning-list{display:grid;gap:12px}
+.case-visual .reasoning-item{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:20px}
+.case-visual .reasoning-item dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+.case-visual .reasoning-item dt{color:var(--pbos-gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.case-visual .reasoning-item dd{margin:0;color:var(--pbos-muted);font-size:15px;line-height:1.6}
+.case-visual .reasoning-note{margin-top:16px;font-size:14px}
+@media(max-width:700px){.case-visual .reasoning-item dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -236,10 +248,10 @@
 <section aria-labelledby="title">
 <span class="eyebrow">CASE 01 · MARICÁ CITY HALL · PRODUCT OPERATIONS</span>
 <h1 id="title">Request flow management and <em>lead time</em> reduction</h1>
-<p class="intro">I structured IT service request management for SEGET using Jira, Kanban, prioritization criteria, deadline monitoring and user validation.</p>
+<p class="intro">I structured IT service request management for the Tax and Fiscal Management Secretariat (SEGET) using Jira, Kanban, prioritization criteria, deadline monitoring and user validation.</p>
 <p class="meta-line">January 2025 to May 2026 · Service request management · Operations and processes</p>
 <div class="hero-grid">
-<div class="hero-panel"><h2>The problem in one sentence</h2><p>Requests arrived without consistent standards, traceability or follow-up. Users could not see where their requests stood, and the team lacked enough visibility to act on bottlenecks.</p><div class="tag-list"><span>Jira</span><span>Kanban</span><span>Impact-based prioritization</span><span>Stakeholder management</span><span>UAT</span></div></div>
+<div class="hero-panel"><h2>The problem in one sentence</h2><p>Requests arrived without consistent standards, traceability or follow-up. Users could not see where their requests stood, and the team lacked enough visibility to act on bottlenecks.</p><div class="tag-list"><span>Jira</span><span>Kanban</span><span>Impact-based prioritization</span><span>Alignment across teams</span><span>User testing</span></div></div>
 <div class="hero-panel metric-panel"><div class="metric">≈ 71%</div><div class="metric-label">reported lead time reduction</div><p class="metric-note">Approximate comparison from about one week (168h) to up to 48h, based on a survey of the users served.</p></div>
 </div>
 </section>
@@ -268,6 +280,62 @@
 <div class="flow-step"><strong>Closure</strong><p>The ticket is closed after the resolution is confirmed.</p></div>
 </div>
 </section>
+<section class="evidence-section reasoning-section" aria-labelledby="reasoning-title">
+<span class="eyebrow">REASONING AND DECISIONS</span>
+<h2 id="reasoning-title">How I thought through each decision</h2>
+<p class="section-intro">Each decision started from a hypothesis about the cause of the problem. The observations below are the ones recorded in the Discovery report and are not independent measurements.</p>
+<details class="reasoning-details">
+<summary>See the five hypotheses and what was observed</summary>
+<div class="reasoning-list">
+<article class="reasoning-item">
+<h3>1. Active follow-up.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Lead time grew because requests were not actively followed up.</dd></div>
+<div><dt>What I decided</dt><dd>Systematic monitoring, with follow-up triggers.</dd></div>
+<div><dt>Hypothesis</dt><dd>The lack of active follow-up contributed to longer lead times.</dd></div>
+<div><dt>What was observed</dt><dd>Response speed increased.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>2. Standardized information.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Ambiguous information caused rework.</dd></div>
+<div><dt>What I decided</dt><dd>Standardized forms and documentation.</dd></div>
+<div><dt>Hypothesis</dt><dd>Standardizing information would reduce ambiguity and rework.</dd></div>
+<div><dt>What was observed</dt><dd>Information for execution started to arrive clearer.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>3. Single entry point.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Staff had no clear place to register and follow their request.</dd></div>
+<div><dt>What I decided</dt><dd>A single entry point, curated by the Planning and Modernization Subsecretariat.</dd></div>
+<div><dt>Hypothesis</dt><dd>A single entry point would improve the user experience.</dd></div>
+<div><dt>What was observed</dt><dd>Staff gained a clear reference to register and follow their request.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>4. Objective criteria.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Follow-up depended on informal contacts, with no criteria to chase a request.</dd></div>
+<div><dt>What I decided</dt><dd>The Service Charter (a document that lists services and their deadlines) as the reference, with an extra operational margin to avoid premature follow-up.</dd></div>
+<div><dt>Hypothesis</dt><dd>Objective criteria would improve the ability to follow up.</dd></div>
+<div><dt>What was observed</dt><dd>The Service Charter became the reference for follow-up and escalation.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>5. Final user validation.</h3>
+<dl>
+<div><dt>Problem</dt><dd>Requests could be closed before they were actually resolved.</dd></div>
+<div><dt>What I decided</dt><dd>The staff member tests the solution before closure.</dd></div>
+<div><dt>Hypothesis</dt><dd>Validating the solution with the user would reduce premature closures.</dd></div>
+<div><dt>What was observed</dt><dd>Inconsistencies started to be identified and fixed before final closure.</dd></div>
+</dl>
+</article>
+</div>
+<p class="reasoning-note">Lesson recorded in the report: efficient processes do not start with technology. They start with understanding people's needs and building governance that can sustain decisions over time.</p>
+</details>
+</section>
 <section class="evidence-section" aria-labelledby="results-title">
 <span class="eyebrow">OUTCOMES AND EVIDENCE BOUNDARIES</span><h2 id="results-title">What changed and what the evidence supports</h2>
 <div class="result-grid">
@@ -281,7 +349,7 @@
 <span class="eyebrow">DEEP DIVE AND EVIDENCE</span><h2 id="docs-title">Explore the process in detail</h2><p class="section-intro">The Discovery Report is the master document. The other materials provide detail on specific parts of the journey and decision-making.</p>
 <div class="actions"><a class="primary" href="case-02-operational-discovery-report.html">Open the full Discovery Report</a></div>
 <div class="evidence-grid" style="margin-top:16px">
-<a class="evidence-card" href="case-02-as-is-to-be-mapping.html"><strong>AS IS and TO BE journey</strong><span>Previous workflow, redesigned journey and process decisions.</span></a>
+<a class="evidence-card" href="case-02-as-is-to-be-mapping.html"><strong>Before and after journey (AS IS and TO BE)</strong><span>Previous workflow, redesigned journey and process decisions.</span></a>
 <a class="evidence-card" href="case-02-service-workflow-design.html"><strong>Service workflow</strong><span>Stages, controls and validation points.</span></a>
 <a class="evidence-card" href="case-02-governance-prioritization-framework.html"><strong>Governance and prioritization</strong><span>Criteria used to guide decisions and follow-up.</span></a>
 <a class="evidence-card" href="case-02-decision-escalation-playbook.html"><strong>Decision playbook</strong><span>Handling delays, ambiguity and escalations.</span></a>
@@ -291,6 +359,15 @@
 </div>
 <p class="scope-note">The diagrams on this page are visual representations of the process described in the project materials, not official records from Maricá City Hall.</p>
 <div class="actions"><a href="case-03-habitat-saas.html">Next case: Habitat</a><a href="../index.html#cases">Back to case studies</a></div>
+</section>
+<section class="case-next" aria-label="Next step">
+<div class="case-next-action">
+<h2>Next step</h2>
+<div class="case-next-links">
+<a class="btn primary" href="mailto:cleyton.s.hespanhol@gmail.com?subject=Professional%20contact">Contact by email</a>
+<a class="btn" href="https://wa.me/5521986314378?text=Hello%2C%20Cleyton!%20I%27d%20like%20to%20talk%20about%20an%20opportunity.%20Can%20we%20talk%3F" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+</div>
+</div>
 </section>
 </main>
 <footer class="site-footer"><div><strong>Cleyton S. Hespanhol</strong> · Product Operations | UX Operations</div><div>© 2026 Cleyton S. Hespanhol · <a href="https://www.linkedin.com/in/cleyton-hespanhol" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="privacy-footer-links"><a href="../privacy.html">Privacy</a><a class="privacy-preferences-link" href="#privacy-preferences">Privacy preferences</a></div></footer>
