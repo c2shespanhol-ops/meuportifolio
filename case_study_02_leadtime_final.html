@@ -147,6 +147,81 @@
   .case-visual .result-card,.case-visual .evidence-card{border:1px solid CanvasText}
 }
 
+
+/* Clear interaction states for real links and action controls */
+.case-visual a,
+.case-bar a{
+  -webkit-tap-highlight-color:transparent;
+}
+.case-visual .actions a,
+.case-visual .evidence-card,
+.case-bar .back-link,
+.case-bar .lang a{
+  position:relative;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease;
+}
+.case-visual .actions a,
+.case-bar .back-link,
+.case-bar .lang a{
+  cursor:pointer;
+}
+.case-visual .actions a:hover,
+.case-visual .evidence-card:hover,
+.case-bar .back-link:hover,
+.case-bar .lang a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px var(--pbos-gold-alpha-220);
+}
+.case-visual .actions a.primary:hover{
+  filter:brightness(1.04);
+}
+.case-visual .actions a:active,
+.case-visual .evidence-card:active,
+.case-bar .back-link:active,
+.case-bar .lang a:active{
+  transform:translateY(0);
+  box-shadow:0 2px 7px var(--pbos-gold-alpha-220);
+}
+.case-visual .actions a:focus-visible,
+.case-visual .evidence-card:focus-visible,
+.case-bar a:focus-visible{
+  outline:3px solid var(--pbos-gold);
+  outline-offset:4px;
+  box-shadow:0 0 0 5px var(--pbos-bg),0 0 0 7px var(--pbos-gold);
+}
+.case-visual .evidence-card{
+  border:1px solid var(--pbos-gold-alpha-220);
+  border-radius:12px;
+}
+@media(hover:none),(pointer:coarse){
+  .case-visual .actions a,
+  .case-visual .evidence-card,
+  .case-bar .back-link,
+  .case-bar .lang a{
+    box-shadow:0 3px 10px var(--pbos-gold-alpha-220);
+  }
+  .case-visual .actions a:active,
+  .case-visual .evidence-card:active,
+  .case-bar .back-link:active,
+  .case-bar .lang a:active{
+    box-shadow:0 1px 4px var(--pbos-gold-alpha-220);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .case-visual .actions a,
+  .case-visual .evidence-card,
+  .case-bar .back-link,
+  .case-bar .lang a{
+    transition:none;
+  }
+  .case-visual .actions a:hover,
+  .case-visual .evidence-card:hover,
+  .case-bar .back-link:hover,
+  .case-bar .lang a:hover{
+    transform:none;
+  }
+}
+
 </style>
 </head>
 <body>
