@@ -224,6 +224,18 @@
   }
 }
 
+.case-visual .reasoning-details{margin-top:8px}
+.case-visual .reasoning-details summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--pbos-gold);border-radius:10px;color:var(--pbos-text);font-weight:600;cursor:pointer;list-style:none}
+.case-visual .reasoning-details summary::-webkit-details-marker{display:none}
+.case-visual .reasoning-details summary:focus-visible{outline:3px solid var(--pbos-gold);outline-offset:4px}
+.case-visual .reasoning-details[open] summary{margin-bottom:16px}
+.case-visual .reasoning-list{display:grid;gap:12px}
+.case-visual .reasoning-item{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:20px}
+.case-visual .reasoning-item dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+.case-visual .reasoning-item dt{color:var(--pbos-gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.case-visual .reasoning-item dd{margin:0;color:var(--pbos-muted);font-size:15px;line-height:1.6}
+.case-visual .reasoning-note{margin-top:16px;font-size:14px}
+@media(max-width:700px){.case-visual .reasoning-item dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -236,13 +248,13 @@
 <section aria-labelledby="titulo">
 <span class="eyebrow">CASE 01 · PREFEITURA DE MARICÁ · PRODUCT OPERATIONS</span>
 <h1 id="titulo">Organização do fluxo de solicitações e redução do <em>lead time</em></h1>
-<p class="intro">Estruturei a gestão das solicitações de tecnologia da SEGET com Jira, Kanban, critérios de priorização, acompanhamento de prazos e validação das entregas pelos usuários.</p>
+<p class="intro">Estruturei a gestão das solicitações de tecnologia da Secretaria de Gestão Tributária e Fiscal (SEGET) com Jira, Kanban, critérios de priorização, acompanhamento de prazos e validação das entregas pelos usuários.</p>
 <p class="meta-line">Janeiro de 2025 a maio de 2026 · Gestão de requisições de serviço · Operações e processos</p>
 <div class="hero-grid">
 <div class="hero-panel">
 <h2>O problema em uma frase</h2>
 <p>As solicitações chegavam sem padrão, rastreabilidade ou acompanhamento consistente. Os usuários não sabiam em que etapa estavam os pedidos, e a área não tinha visibilidade suficiente para agir sobre os gargalos.</p>
-<div class="tag-list"><span>Jira</span><span>Kanban</span><span>Priorização por impacto</span><span>Stakeholder management</span><span>UAT</span></div>
+<div class="tag-list"><span>Jira</span><span>Kanban</span><span>Priorização por impacto</span><span>Alinhamento entre áreas</span><span>Teste do usuário</span></div>
 </div>
 <div class="hero-panel metric-panel">
 <div class="metric">≈ 71%</div><div class="metric-label">de redução do lead time relatada</div>
@@ -272,12 +284,68 @@
 <div class="flow-step"><strong>Entrada</strong><p>Servidor registra a necessidade no portal de solicitações.</p></div>
 <div class="flow-step"><strong>Curadoria</strong><p>Planejamento e Modernização entende o contexto, orienta e verifica as informações.</p></div>
 <div class="flow-step"><strong>Classificação</strong><p>Demanda é registrada e enquadrada como incidente ou requisição, conforme o caso.</p></div>
-<div class="flow-step"><strong>Execução técnica</strong><p>TIC recebe a solicitação para análise e execução.</p></div>
+<div class="flow-step"><strong>Execução técnica</strong><p>A área de tecnologia (TIC) recebe a solicitação para análise e execução.</p></div>
 <div class="flow-step"><strong>Monitoramento</strong><p>Prazo e movimentação são acompanhados, com cobrança quando necessário.</p></div>
 <div class="flow-step"><strong>Comunicação</strong><p>O andamento e a resposta técnica são intermediados para o usuário.</p></div>
 <div class="flow-step"><strong>Teste do usuário</strong><p>O servidor verifica se o acesso ou a solução atende à necessidade.</p></div>
 <div class="flow-step"><strong>Encerramento</strong><p>O ticket é concluído após a confirmação da resolução.</p></div>
 </div>
+</section>
+<section class="evidence-section reasoning-section" aria-labelledby="reasoning-title">
+<span class="eyebrow">RACIOCÍNIO E DECISÕES</span>
+<h2 id="reasoning-title">Como pensei cada decisão</h2>
+<p class="section-intro">Cada decisão partiu de uma hipótese sobre a causa do problema. As observações abaixo são as registradas no relatório de Discovery e não são medições independentes.</p>
+<details class="reasoning-details">
+<summary>Ver as cinco hipóteses e o que foi observado</summary>
+<div class="reasoning-list">
+<article class="reasoning-item">
+<h3>1. Acompanhamento ativo.</h3>
+<dl>
+<div><dt>Problema</dt><dd>O lead time aumentava sem acompanhamento ativo das solicitações.</dd></div>
+<div><dt>O que decidi</dt><dd>Monitoramento sistemático, com gatilhos de acompanhamento.</dd></div>
+<div><dt>Hipótese</dt><dd>A ausência de acompanhamento ativo contribuía para o aumento do lead time.</dd></div>
+<div><dt>O que se observou</dt><dd>A velocidade de resposta aumentou.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>2. Padronização das informações.</h3>
+<dl>
+<div><dt>Problema</dt><dd>Informações ambíguas geravam retrabalho.</dd></div>
+<div><dt>O que decidi</dt><dd>Formulários e documentação padronizados.</dd></div>
+<div><dt>Hipótese</dt><dd>A padronização das informações reduziria ambiguidades e retrabalho.</dd></div>
+<div><dt>O que se observou</dt><dd>As informações para execução passaram a chegar mais claras.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>3. Ponto de entrada único.</h3>
+<dl>
+<div><dt>Problema</dt><dd>O servidor não tinha uma referência clara para registrar e acompanhar a necessidade.</dd></div>
+<div><dt>O que decidi</dt><dd>Um único ponto de entrada, com curadoria da Subsecretaria de Planejamento e Modernização.</dd></div>
+<div><dt>Hipótese</dt><dd>Um único ponto de entrada melhoraria a experiência do usuário.</dd></div>
+<div><dt>O que se observou</dt><dd>O servidor passou a ter uma referência clara para registrar e acompanhar sua necessidade.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>4. Critérios objetivos.</h3>
+<dl>
+<div><dt>Problema</dt><dd>O acompanhamento dependia de contatos informais, sem critério para cobrar.</dd></div>
+<div><dt>O que decidi</dt><dd>A Carta de Serviços (documento que lista os serviços e seus prazos) como referência, com margem operacional adicional para evitar cobrança prematura.</dd></div>
+<div><dt>Hipótese</dt><dd>Critérios objetivos melhorariam a capacidade de cobrança.</dd></div>
+<div><dt>O que se observou</dt><dd>A Carta de Serviços passou a servir de referência para acompanhamento e escalonamento.</dd></div>
+</dl>
+</article>
+<article class="reasoning-item">
+<h3>5. Validação final com o usuário.</h3>
+<dl>
+<div><dt>Problema</dt><dd>Solicitações podiam ser encerradas antes de estarem resolvidas de fato.</dd></div>
+<div><dt>O que decidi</dt><dd>O próprio servidor testa a solução antes do encerramento.</dd></div>
+<div><dt>Hipótese</dt><dd>Validar a solução com o usuário reduziria encerramentos prematuros.</dd></div>
+<div><dt>O que se observou</dt><dd>Inconsistências passaram a ser identificadas e corrigidas antes do fechamento definitivo.</dd></div>
+</dl>
+</article>
+</div>
+<p class="reasoning-note">Aprendizado registrado no relatório: processos eficientes não começam pela tecnologia. Eles começam pela compreensão das necessidades das pessoas e pela construção de uma governança capaz de sustentar decisões ao longo do tempo.</p>
+</details>
 </section>
 <section class="evidence-section" aria-labelledby="results-title">
 <span class="eyebrow">RESULTADOS E LIMITES</span>
@@ -298,7 +366,7 @@
 <p class="section-intro">O relatório de Discovery funciona como documento mestre. Os demais materiais aprofundam partes específicas da jornada e das decisões.</p>
 <div class="actions"><a class="primary" href="case02_product_discovery_report.html">Abrir documento integral de Discovery</a></div>
 <div class="evidence-grid" style="margin-top:16px">
-<a class="evidence-card" href="case02_as_is_to_be_mapping.html"><strong>Jornada AS IS e TO BE</strong><span>Fluxo anterior, jornada redesenhada e decisões de processo.</span></a>
+<a class="evidence-card" href="case02_as_is_to_be_mapping.html"><strong>Jornada antes e depois (AS IS e TO BE)</strong><span>Fluxo anterior, jornada redesenhada e decisões de processo.</span></a>
 <a class="evidence-card" href="case02_service_workflow_design.html"><strong>Workflow de atendimento</strong><span>Etapas, controles e pontos de validação.</span></a>
 <a class="evidence-card" href="case02_governance_prioritization_framework.html"><strong>Governança e priorização</strong><span>Critérios usados para orientar decisões e acompanhamento.</span></a>
 <a class="evidence-card" href="case02_decision_playbook.html"><strong>Playbook de decisão</strong><span>Tratamento de atrasos, ambiguidades e escalonamentos.</span></a>
@@ -308,6 +376,15 @@
 </div>
 <p class="scope-note">Os diagramas desta página são representações visuais do processo descrito nos materiais do projeto, não registros oficiais da Prefeitura.</p>
 <div class="actions"><a href="case_study_03_habitat_final.html">Próximo case: Habitat</a><a href="index.html#cases">Voltar aos cases</a></div>
+</section>
+<section class="case-next" aria-label="Próximo passo">
+<div class="case-next-action">
+<h2>Próximo passo</h2>
+<div class="case-next-links">
+<a class="btn primary" href="mailto:cleyton.s.hespanhol@gmail.com?subject=Contato%20profissional">Conversar por e-mail</a>
+<a class="btn" href="https://wa.me/5521986314378?text=Ol%C3%A1%2C%20Cleyton!%20Gostaria%20de%20conversar%20sobre%20uma%20oportunidade.%20Podemos%20falar%3F" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+</div>
+</div>
 </section>
 </main>
 <footer class="site-footer">
