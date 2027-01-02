@@ -165,15 +165,17 @@
 .case-bar .lang a{
   cursor:pointer;
 }
-.case-visual .actions a:hover,
-.case-visual .evidence-card:hover,
-.case-bar .back-link:hover,
-.case-bar .lang a:hover{
-  transform:translateY(-2px);
-  box-shadow:0 7px 18px var(--pbos-gold-alpha-220);
-}
-.case-visual .actions a.primary:hover{
-  filter:brightness(1.04);
+@media(hover:hover) and (pointer:fine){
+  .case-visual .actions a:hover,
+  .case-visual .evidence-card:hover,
+  .case-bar .back-link:hover,
+  .case-bar .lang a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 7px 18px var(--pbos-gold-alpha-220);
+  }
+  .case-visual .actions a.primary:hover{
+    filter:brightness(1.04);
+  }
 }
 .case-visual .actions a:active,
 .case-visual .evidence-card:active,
