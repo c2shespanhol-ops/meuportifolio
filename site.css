@@ -764,6 +764,6 @@ html body .contact-box .contact-actions > a.action-card svg{
 }
 @media(max-width:700px){
   .hero.hero-solo{grid-template-columns:minmax(0,1fr);gap:20px}
-  .hero.hero-solo .hero-photo{width:132px;justify-self:start;grid-row:1}
+  .hero.hero-solo .hero-photo{width:132px;justify-self:start}
   .hero.hero-solo .hero-photo img{object-position:center 22%}
 }

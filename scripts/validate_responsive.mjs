@@ -278,8 +278,8 @@ for (const entry of pages) {
         await page.locator("#contato, #contact").first().screenshot({
           path: path.join(afterDir, (route === "/index.html" ? "pt" : "en") + "-contact-" + viewport.width + "px.png")
         });
-        const image = await page.locator(".about-photo img").first().evaluate(el => ({complete:el.complete,naturalWidth:el.naturalWidth})).catch(() => null);
-        const fallback = await page.locator(".about-photo .photo-fallback-mark").count();
+        const image = await page.locator(".hero-photo img").first().evaluate(el => ({complete:el.complete,naturalWidth:el.naturalWidth})).catch(() => null);
+        const fallback = await page.locator(".hero-photo .photo-fallback-mark").count();
         if ((!image || !image.complete || image.naturalWidth === 0) && !fallback) {
           failures.push(route + " @ " + viewport.width + "px: profile image did not load and no fallback exists");
         }
