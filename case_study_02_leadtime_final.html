@@ -47,6 +47,9 @@
 .case-visual .map-section,.case-visual .process-section,.case-visual .evidence-section{margin-top:54px}
 .case-visual .section-intro{max-width:760px;margin:0 0 22px}
 .case-visual .mindmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.case-visual .map-connectors{grid-column:1/-1;display:block;width:100%;height:28px;overflow:visible;margin-bottom:-12px}
+.case-visual .map-connectors path{fill:none;stroke:var(--pbos-gold-alpha-220);stroke-width:2;vector-effect:non-scaling-stroke}
+.case-visual .map-node:after{content:"";position:absolute;top:-12px;left:50%;height:12px;border-left:1px solid var(--pbos-gold-alpha-220)}
 .case-visual .map-node{position:relative;min-width:0}
 .case-visual .map-node:before{content:"";display:block;width:24px;height:3px;background:var(--pbos-gold);margin-bottom:14px;border-radius:2px}
 .case-visual .map-node p{font-size:14px;margin:0}
@@ -75,7 +78,7 @@
 .case-visual .tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .case-visual .tag-list span{font-size:12px;padding:7px 10px;border:1px solid var(--pbos-gold-alpha-220);border-radius:99px;color:var(--pbos-muted)}
 @media(max-width:760px){.case-visual .hero-grid{grid-template-columns:1fr}.case-visual .mindmap{grid-template-columns:1fr 1fr}.case-visual .map-center{grid-column:1/-1}.case-visual .flow-grid{grid-template-columns:1fr 1fr}.case-visual .evidence-grid{grid-template-columns:1fr}}
-@media(max-width:420px){.case-visual .mindmap,.case-visual .flow-grid,.case-visual .result-grid{grid-template-columns:1fr}.case-visual .map-center{grid-column:1}.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{padding:18px}}
+@media(max-width:420px){.case-visual .mindmap,.case-visual .flow-grid,.case-visual .result-grid{grid-template-columns:1fr}.case-visual .map-center{grid-column:1}.case-visual .map-connectors{display:none}.case-visual .map-node:after{display:none}.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{padding:18px}}
 </style>
 </head>
 <body>
