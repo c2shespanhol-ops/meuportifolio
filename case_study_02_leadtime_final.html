@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case 01 · Governança do fluxo de solicitações | Cleyton Hespanhol</title>
-<meta name="description" content="Como a organização do fluxo de solicitações reduziu o tempo de resposta de cerca de uma semana para até 48 horas, com priorização por impacto.">
+<title>Gestão do fluxo de solicitações e redução do lead time | Cleyton S. Hespanhol</title>
+<meta name="description" content="Como organizei a gestão de solicitações de TI na Prefeitura de Maricá com Jira, Kanban, priorização e validação pelo usuário.">
 <meta name="author" content="Cleyton S. Hespanhol">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#080d12">
 <link rel="canonical" href="https://c2shespanhol-ops.github.io/meuportifolio/case_study_02_leadtime_final.html">
+<link rel="alternate" hreflang="pt-BR" href="https://c2shespanhol-ops.github.io/meuportifolio/case_study_02_leadtime_final.html">
+<link rel="alternate" hreflang="en" href="https://c2shespanhol-ops.github.io/meuportifolio/en/cases/case-02-lead-time-governance.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Case 01 · Governança do fluxo de solicitações">
-<meta property="og:description" content="De cerca de uma semana para até 48 horas, com base de comparação e limites da evidência.">
+<meta property="og:title" content="Gestão do fluxo de solicitações e redução do lead time">
+<meta property="og:description" content="Uma visão visual da atuação, do processo e dos resultados na Prefeitura de Maricá.">
 <meta property="og:url" content="https://c2shespanhol-ops.github.io/meuportifolio/case_study_02_leadtime_final.html">
 <meta property="og:image" content="https://c2shespanhol-ops.github.io/meuportifolio/assets/og-cleyton.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,127 +27,144 @@
 <script src="portfolio-analytics.js" defer></script>
 <script src="portfolio-language.js" defer></script>
 <script src="site.js" defer></script>
+<style>
+.case-visual{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) 22px;color:var(--pbos-text)}
+.case-visual .eyebrow{display:block;margin-bottom:12px}
+.case-visual h1,.case-visual h2,.case-visual h3{font-family:Inter,sans-serif;letter-spacing:-.025em}
+.case-visual h1{font-size:clamp(34px,5vw,58px);line-height:1.08;max-width:900px;margin:0 0 18px}
+.case-visual h1 em{color:var(--pbos-gold);font-style:normal}
+.case-visual h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0 0 12px}
+.case-visual h3{font-size:18px;line-height:1.25;margin:0 0 8px}
+.case-visual p{color:var(--pbos-muted);line-height:1.7}
+.case-visual .intro{font-size:18px;max-width:820px;margin:0 0 20px}
+.case-visual .meta-line{font-size:13px;margin:0 0 30px}
+.case-visual .hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:18px;align-items:stretch}
+.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:22px}
+.case-visual .metric-panel{display:flex;flex-direction:column;justify-content:center}
+.case-visual .metric{font-size:clamp(42px,6vw,64px);font-weight:700;line-height:1;color:var(--pbos-gold);letter-spacing:-.04em}
+.case-visual .metric-label{font-size:13px;color:var(--pbos-text);margin-top:8px}
+.case-visual .metric-note{font-size:12px;margin-top:12px}
+.case-visual .map-section,.case-visual .process-section,.case-visual .evidence-section{margin-top:54px}
+.case-visual .section-intro{max-width:760px;margin:0 0 22px}
+.case-visual .mindmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.case-visual .map-node{position:relative;min-width:0}
+.case-visual .map-node:before{content:"";display:block;width:24px;height:3px;background:var(--pbos-gold);margin-bottom:14px;border-radius:2px}
+.case-visual .map-node p{font-size:14px;margin:0}
+.case-visual .map-center{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pbos-bg);border:1px solid var(--pbos-gold);border-radius:12px;padding:20px;margin-bottom:2px}
+.case-visual .map-center strong{font-size:19px;max-width:700px;line-height:1.35}
+.case-visual .map-center span{display:block;color:var(--pbos-gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.case-visual .map-node ul{margin:10px 0 0;padding-left:18px;color:var(--pbos-muted);font-size:13px;line-height:1.65}
+.case-visual .flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:flow}
+.case-visual .flow-step{counter-increment:flow;position:relative;padding:18px}
+.case-visual .flow-step:before{content:counter(flow,decimal-leading-zero);display:block;color:var(--pbos-gold);font-size:12px;font-weight:700;margin-bottom:10px}
+.case-visual .flow-step p{font-size:13px;margin:0}
+.case-visual .flow-step strong{display:block;margin-bottom:6px}
+.case-visual .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-visual .result-card{background:var(--pbos-surface);border:1px solid var(--pbos-gold-alpha-220);border-radius:12px;padding:22px}
+.case-visual .result-card strong{display:block;font-size:32px;color:var(--pbos-gold);line-height:1.1}
+.case-visual .result-card p{font-size:13px;margin:8px 0 0}
+.case-visual .caveat{font-size:12px;border-left:2px solid var(--pbos-gold);padding:10px 14px;margin-top:16px}
+.case-visual .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.case-visual .evidence-card{display:block;text-decoration:none}
+.case-visual .evidence-card strong{display:block;color:var(--pbos-text);margin-bottom:5px}
+.case-visual .evidence-card span{display:block;color:var(--pbos-muted);font-size:13px;line-height:1.5}
+.case-visual .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.case-visual .actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--pbos-gold);border-radius:8px;color:var(--pbos-gold);text-decoration:none;font-weight:600;font-size:14px}
+.case-visual .actions a.primary{background:var(--pbos-gold);color:var(--pbos-bg)}
+.case-visual .scope-note{font-size:13px;margin-top:18px}
+.case-visual .tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.case-visual .tag-list span{font-size:12px;padding:7px 10px;border:1px solid var(--pbos-gold-alpha-220);border-radius:99px;color:var(--pbos-muted)}
+@media(max-width:760px){.case-visual .hero-grid{grid-template-columns:1fr}.case-visual .mindmap{grid-template-columns:1fr 1fr}.case-visual .map-center{grid-column:1/-1}.case-visual .flow-grid{grid-template-columns:1fr 1fr}.case-visual .evidence-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.case-visual .mindmap,.case-visual .flow-grid,.case-visual .result-grid{grid-template-columns:1fr}.case-visual .map-center{grid-column:1}.case-visual .hero-panel,.case-visual .map-node,.case-visual .flow-step,.case-visual .evidence-card{padding:18px}}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-</svg>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-
-<header class="site-header">
-  <div class="shell case-bar">
-    <a class="back-link" href="index.html"><svg aria-hidden="true" width="18" height="18"><use href="#i-left"/></svg>Portfólio</a>
-    <span class="lang" role="group" aria-label="Idioma">
-      <a data-lang="pt" href="case_study_02_leadtime_final.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
-      <a data-lang="en" href="en/cases/case-02-lead-time-governance.html" lang="en" hreflang="en" aria-current="false">EN</a>
-    </span>
-  </div>
-</header>
-
-<main id="main" class="case-wrap">
-
-  <section class="case-hero" aria-labelledby="titulo">
-    <span class="eyebrow">Case 01 · Governança de fluxo</span>
-    <h1 id="titulo">Governança do fluxo de solicitações e redução do <em>lead time</em></h1>
-    <p class="lead">Organizei um fluxo de pedidos sem padrão nem prazo e passei a cobrar a TI com base na Carta de Serviços. O tempo de resposta caiu de cerca de uma semana para até 48 horas.</p>
-    <p class="reading-time">Leitura de cerca de 3 min</p>
-
-    <dl class="summary">
-      <div class="wide"><dt>Resultado relatado</dt><dd class="result-line">71% menos lead time: de cerca de 1 semana para até 48 horas</dd></div>
-      <div><dt>Retrabalho</dt><dd>31% menos retrabalho · Prefeitura de Maricá</dd></div>
-      <div><dt>Ferramentas</dt><dd>Jira e Kanban</dd></div>
-      <div><dt>Período</dt><dd>Janeiro de 2025 a maio de 2026</dd></div>
-      <div><dt>Cliente</dt><dd>SEGET, Prefeitura de Maricá, atendida pela Subsecretaria de Planejamento e Modernização</dd></div>
-    </dl>
-
-    <p class="role-box"><b>Meu papel:</b> estruturei o fluxo em Jira e Kanban, defini a priorização, acompanhei prazos, fiz a interface com TI e validei cada entrega com o usuário. <b>Escopo de atuação:</b> gestão de requisições de serviço (service request management), com definição da priorização, acompanhamento do fluxo e escalada dos atrasos. Não tive o cargo formal de Product Owner.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-problema">
-    <span class="eyebrow">01 · O desafio</span>
-    <h2 id="t-problema">Pedidos sem controle e um fluxo lento</h2>
-    <div class="pair">
-      <div><h3>Solicitações sem controle</h3><p>Usuários e stakeholders pediam ajuda sem protocolo, prazo, responsável ou forma de acompanhar. Em alguns casos, a demanda simplesmente não chegava a ser concluída.</p></div>
-      <div><h3>Usuário sem visibilidade</h3><p>O usuário não sabia em que etapa estava seu pedido nem quem era o responsável. Ao organizar o controle, vi que o fluxo também era lento. Passei a tratar dois problemas: dar controle e achar onde o processo perdia tempo.</p></div>
-    </div>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-agi">
-    <span class="eyebrow">02 · Como agi</span>
-    <h2 id="t-agi">Primeiro organizei o fluxo. Depois busquei velocidade.</h2>
-    <ol class="steps">
-      <li><div><b>Entender</b><span>Conversei com usuários e stakeholders e observei os problemas que se repetiam no atendimento.</span></div></li>
-      <li><div><b>Organizar</b><span>Estruturei o fluxo como um quadro Kanban no Jira, que tornou o fluxo visível: responsável, categoria, prioridade, status e prazo em cada pedido.</span></div></li>
-      <li><div><b>Priorizar</b><span>Defini uma política de seleção: o critério era o impacto e o valor para o usuário, não a ordem de chegada.</span></div></li>
-      <li><div><b>Acompanhar</b><span>Usei o prazo da Carta de Serviços de TI como expectativa de nível de serviço (SLE) e criei uma margem interna de 24 horas para cobrar antes de o prazo estourar.</span></div></li>
-      <li><div><b>Decidir</b><span>Quando o prazo oficial era ultrapassado, escalava o atraso à TI e pedia, quando aplicável, a reclassificação de requisição para incidente.</span></div></li>
-      <li><div><b>Analisar gargalos</b><span>Procurei as causas dos atrasos antes de cobrar velocidade.</span></div></li>
-      <li><div><b>Padronizar a entrada</b><span>Combinei com a TI que os pedidos de acesso seriam feitos com print da tela, o que eliminou dúvidas de interpretação.</span></div></li>
-      <li><div><b>Validar</b><span>Defini o teste do usuário como critério de saída (Definition of Done): o ticket só fechava depois que ele confirmava a solução.</span></div></li>
-    </ol>
-  <p class="reasoning-note">Cada pedido passou a ter dono, prazo e um critério claro de encerramento.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-mudou">
-    <span class="eyebrow">03 · O que mudou</span>
-    <h2 id="t-mudou">Com o fluxo visível, os gargalos apareceram</h2>
-    <div class="pair">
-      <div><h3>Acessos</h3><p>O print da tela deixou claro o que deveria ser concedido e reduziu os casos em que o acesso entregue era diferente do solicitado.</p></div>
-      <div><h3>Visitas técnicas</h3><p>Passaram a ser acompanhadas. Quando o prazo de referência era ultrapassado, havia evidência para questionar o tratamento e pedir à TI a reclassificação da demanda.</p></div>
-      <div><h3>Usuário</h3><p>A resposta de TI deixou de ser o fim. O usuário testava, e só depois o ticket era concluído.</p></div>
-    </div>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-resultado">
-    <span class="eyebrow">04 · Resultado e aprendizado</span>
-    <h2 id="t-resultado">Resultado e aprendizado</h2>
-    <p>De cerca de 1 semana, por vezes até um mês, para até 48 horas, segundo a pesquisa que fiz com os usuários atendidos.</p>
-    <p>31% menos retrabalho por registros incompletos · Prefeitura de Maricá.</p>
-<p>Volume atendido: 927 tickets registrados entre fevereiro e dezembro de 2025, dos quais 777 (84%) com solução entregue: 771 concluídos e 6 aguardando apenas a validação do usuário.</p>
-<p class="note">Fonte: relatório interno do setor, não publicado por conter dados institucionais.</p>
-    <div class="compare" role="img" aria-label="Lead time relatado: cerca de 168 horas antes e até 48 horas depois da organização do fluxo.">
-      <div class="bar-row"><span class="lab">Antes · cerca de 1 semana</span><div class="track"><span style="width:100%"></span></div><strong class="val">168h</strong></div>
-      <div class="bar-row"><span class="lab">Depois · até 48 horas</span><div class="track"><span style="width:28.6%"></span></div><strong class="val">48h</strong></div>
-      <p class="note"><b>Base de comparação:</b> a redução de 71% compara cerca de uma semana (168 horas) com até 48 horas, segundo a pesquisa que fiz com os usuários atendidos. Não é uma série histórica do Jira. Isso não significa que todas as solicitações foram concluídas nesse prazo.</p>
-    </div>
-    <p style="margin-top:22px">Os pedidos chegavam sem padrão. Depois que defini o prazo pela Carta de Serviços e passei a exigir o print da tela nas solicitações, a resolução ficou bem mais rápida. As duas mudanças aconteceram juntas, então não consigo separar o efeito de cada uma.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="t-docs">
-    <span class="eyebrow">05 · Documentos do projeto</span>
-    <h2 id="t-docs">Materiais produzidos</h2>
-    <details class="docs"><summary>Ver 8 documentos de apoio</summary>
-    <ul class="doc-links">
-      <li><a href="case02_product_discovery_report.html">Relatório de Descoberta do Produto</a></li>
-      <li><a href="case02_as_is_to_be_mapping.html">Mapeamento do fluxo atual e futuro (AS IS e TO BE)</a></li>
-      <li><a href="case02_service_workflow_design.html">Arquitetura do fluxo de atendimento</a></li>
-      <li><a href="case02_governance_prioritization_framework.html">Framework de governança e priorização</a></li>
-      <li><a href="case02_decision_playbook.html">Playbook de decisão e escalonamento</a></li>
-      <li><a href="case02_stakeholder_alignment.html">Mapa de stakeholders e alinhamento</a></li>
-      <li><a href="case02_product_success_metrics.html">Indicadores de sucesso</a></li>
-      <li><a href="case02_lessons_learned.html">Lições aprendidas</a></li>
-    </ul>
-    </details>
-  </section>
-
-  <p class="case-count">Leitura: 1 de 6 cases.</p>
-
-  <div class="next-case">
-    <a class="btn primary" href="case_study_03_habitat_final.html">Próximo case: Habitat</a>
-    <a class="btn" href="index.html#cases">Voltar aos cases</a>
-  </div>
-<section class="case-next" aria-label="Próximo passo">
-  <div class="case-next-action"><h2>Próximo passo</h2><div class="case-next-links"><a class="btn primary" href="mailto:cleyton.s.hespanhol@gmail.com?subject=Contato%20profissional">Conversar por e-mail</a><a class="btn" href="https://wa.me/5521986314378?text=Ol%C3%A1%2C%20Cleyton!%20Gostaria%20de%20conversar%20sobre%20uma%20oportunidade.%20Podemos%20falar%3F" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a><a class="btn" href="index.html#cases">Ver outro case</a></div></div>
+<header class="site-header"><div class="shell case-bar">
+<a class="back-link" href="index.html">← Portfólio</a>
+<span class="lang" role="group" aria-label="Idioma"><a data-lang="pt" href="case_study_02_leadtime_final.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a><a data-lang="en" href="en/cases/case-02-lead-time-governance.html" lang="en" hreflang="en" aria-current="false">EN</a></span>
+</div></header>
+<main id="main" class="case-visual">
+<section aria-labelledby="titulo">
+<span class="eyebrow">CASE 01 · PREFEITURA DE MARICÁ · PRODUCT OPERATIONS</span>
+<h1 id="titulo">Organização do fluxo de solicitações e redução do <em>lead time</em></h1>
+<p class="intro">Estruturei a gestão das solicitações de tecnologia da SEGET com Jira, Kanban, critérios de priorização, acompanhamento de prazos e validação das entregas pelos usuários.</p>
+<p class="meta-line">Janeiro de 2025 a maio de 2026 · Gestão de requisições de serviço · Operações e processos</p>
+<div class="hero-grid">
+<div class="hero-panel">
+<h2>O problema em uma frase</h2>
+<p>As solicitações chegavam sem padrão, rastreabilidade ou acompanhamento consistente. Os usuários não sabiam em que etapa estavam os pedidos, e a área não tinha visibilidade suficiente para agir sobre os gargalos.</p>
+<div class="tag-list"><span>Jira</span><span>Kanban</span><span>Priorização por impacto</span><span>Stakeholder management</span><span>UAT</span></div>
+</div>
+<div class="hero-panel metric-panel">
+<div class="metric">≈ 71%</div><div class="metric-label">de redução do lead time relatada</div>
+<p class="metric-note">Comparação aproximada de cerca de uma semana (168h) para até 48h, segundo pesquisa com usuários atendidos.</p>
+</div>
+</div>
+</section>
+<section class="map-section" aria-labelledby="map-title">
+<span class="eyebrow">MAPA MENTAL · VISÃO EXECUTIVA</span>
+<h2 id="map-title">O projeto em uma única visão</h2>
+<p class="section-intro">O mapa conecta o problema inicial às frentes de atuação e aos resultados observados. Comece pelo centro e percorra os quatro blocos.</p>
+<div class="mindmap" role="group" aria-label="Mapa mental do projeto: organizar solicitações, estruturar governança, acompanhar execução e validar resultados.">
+<div class="map-center"><div><span>Objetivo central</span><strong>Transformar solicitações dispersas em uma jornada rastreável, priorizada e validada pelo usuário.</strong></div></div>
+<article class="map-node"><h3>1. Problema</h3><p>Falta de controle e previsibilidade.</p><ul><li>Entrada sem padrão.</li><li>Baixa visibilidade de status e responsáveis.</li><li>Atrasos e retrabalho.</li></ul></article>
+<article class="map-node"><h3>2. Organização</h3><p>Estruturação da entrada e do fluxo.</p><ul><li>Curadoria e classificação.</li><li>Registro e acompanhamento no Jira.</li><li>Quadro Kanban com status e responsáveis.</li></ul></article>
+<article class="map-node"><h3>3. Governança</h3><p>Decisões orientadas por critérios.</p><ul><li>Priorização por impacto e necessidade.</li><li>Prazo da Carta de Serviços como referência.</li><li>Monitoramento e escalonamento.</li></ul></article>
+<article class="map-node"><h3>4. Validação</h3><p>Foco na resolução efetiva.</p><ul><li>Usuário testa a entrega.</li><li>Correção quando necessário.</li><li>Encerramento após confirmação.</li></ul></article>
+</div>
+</section>
+<section class="process-section" aria-labelledby="process-title">
+<span class="eyebrow">MAPA OPERACIONAL</span>
+<h2 id="process-title">Como a solicitação percorria o fluxo</h2>
+<p class="section-intro">Uma sequência simplificada da jornada descrita nos materiais do projeto. As etapas abaixo agrupam atividades relacionadas para facilitar a leitura, sem pretender reproduzir uma contagem oficial de fases.</p>
+<div class="flow-grid">
+<div class="flow-step"><strong>Entrada</strong><p>Servidor registra a necessidade no portal de solicitações.</p></div>
+<div class="flow-step"><strong>Curadoria</strong><p>Planejamento e Modernização entende o contexto, orienta e verifica as informações.</p></div>
+<div class="flow-step"><strong>Classificação</strong><p>Demanda é registrada e enquadrada como incidente ou requisição, conforme o caso.</p></div>
+<div class="flow-step"><strong>Execução técnica</strong><p>TIC recebe a solicitação para análise e execução.</p></div>
+<div class="flow-step"><strong>Monitoramento</strong><p>Prazo e movimentação são acompanhados, com cobrança quando necessário.</p></div>
+<div class="flow-step"><strong>Comunicação</strong><p>O andamento e a resposta técnica são intermediados para o usuário.</p></div>
+<div class="flow-step"><strong>Teste do usuário</strong><p>O servidor verifica se o acesso ou a solução atende à necessidade.</p></div>
+<div class="flow-step"><strong>Encerramento</strong><p>O ticket é concluído após a confirmação da resolução.</p></div>
+</div>
+</section>
+<section class="evidence-section" aria-labelledby="results-title">
+<span class="eyebrow">RESULTADOS E LIMITES</span>
+<h2 id="results-title">O que mudou e o que a evidência permite afirmar</h2>
+<div class="result-grid">
+<div class="result-card"><strong>≈ 71%</strong><p>Redução aproximada do lead time, de cerca de 168 horas para até 48 horas, conforme pesquisa com usuários atendidos.</p></div>
+<div class="result-card"><strong>31%</strong><p>Menos retrabalho por registros incompletos, conforme resultado relatado no projeto. A base de apuração deve ser consultada para qualquer comparação adicional.</p></div>
+</div>
+<p class="caveat"><strong>Limite da comparação:</strong> o indicador de lead time não é uma série histórica extraída do Jira e não significa que todas as solicitações foram concluídas em até 48 horas. As mudanças de processo ocorreram em conjunto, portanto não é possível isolar o efeito de cada intervenção. O volume de tickets do relatório interno não é reproduzido nesta página.</p>
+<div class="hero-panel" style="margin-top:18px">
+<h3>Minha contribuição</h3>
+<p>Estruturei o fluxo de trabalho, organizei a priorização, acompanhei prazos, articulei a comunicação com a área técnica e acompanhei a validação com os usuários. Minha atuação esteve ligada à gestão operacional das solicitações e à governança do fluxo, não ao exercício de um cargo formal de Product Owner.</p>
+</div>
+</section>
+<section class="evidence-section" aria-labelledby="docs-title">
+<span class="eyebrow">APROFUNDAMENTO E EVIDÊNCIAS</span>
+<h2 id="docs-title">Explore o processo em detalhes</h2>
+<p class="section-intro">O relatório de Discovery funciona como documento mestre. Os demais materiais aprofundam partes específicas da jornada e das decisões.</p>
+<div class="actions"><a class="primary" href="case02_product_discovery_report.html">Abrir documento integral de Discovery</a></div>
+<div class="evidence-grid" style="margin-top:16px">
+<a class="evidence-card" href="case02_as_is_to_be_mapping.html"><strong>Jornada AS IS e TO BE</strong><span>Fluxo anterior, jornada redesenhada e decisões de processo.</span></a>
+<a class="evidence-card" href="case02_service_workflow_design.html"><strong>Workflow de atendimento</strong><span>Etapas, controles e pontos de validação.</span></a>
+<a class="evidence-card" href="case02_governance_prioritization_framework.html"><strong>Governança e priorização</strong><span>Critérios usados para orientar decisões e acompanhamento.</span></a>
+<a class="evidence-card" href="case02_decision_playbook.html"><strong>Playbook de decisão</strong><span>Tratamento de atrasos, ambiguidades e escalonamentos.</span></a>
+<a class="evidence-card" href="case02_stakeholder_alignment.html"><strong>Mapa de stakeholders</strong><span>Áreas envolvidas e responsabilidades na jornada.</span></a>
+<a class="evidence-card" href="case02_product_success_metrics.html"><strong>Indicadores de sucesso</strong><span>Resultado principal e dimensões qualitativas de maturidade.</span></a>
+<a class="evidence-card" href="case02_lessons_learned.html"><strong>Lições aprendidas</strong><span>Desafios de adoção, monitoramento, curadoria e segurança.</span></a>
+</div>
+<p class="scope-note">Os diagramas desta página são representações visuais do processo descrito nos materiais do projeto, não registros oficiais da Prefeitura.</p>
+<div class="actions"><a href="case_study_03_habitat_final.html">Próximo case: Habitat</a><a href="index.html#cases">Voltar aos cases</a></div>
 </section>
 </main>
-
 <footer class="site-footer">
-  <div><strong>Cleyton S. Hespanhol</strong> · Product Operations | UX Operations</div>
-  <div>© 2026 Cleyton S. Hespanhol · <a href="https://www.linkedin.com/in/cleyton-hespanhol" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-  <div class="privacy-footer-links"><a href="privacidade.html">Privacidade</a><a class="privacy-preferences-link" href="#privacy-preferences">Preferências de privacidade</a></div>
+<div><strong>Cleyton S. Hespanhol</strong> · Product Operations | UX Operations</div>
+<div>© 2026 Cleyton S. Hespanhol · <a href="https://www.linkedin.com/in/cleyton-hespanhol" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+<div class="privacy-footer-links"><a href="privacidade.html">Privacidade</a><a class="privacy-preferences-link" href="#privacy-preferences">Preferências de privacidade</a></div>
 </footer>
-<button class="to-top" type="button" aria-label="Voltar ao topo"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <script src="privacy-consent.js" data-privacy-href="privacidade.html" defer></script>
 </body>
 </html>
